@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección: Diseño Responsivo de Combate</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --vox-gold: #f1c40f;
+            --vox-bg: #050b14;
+        }
+
+        body {
+            background-color: var(--vox-bg);
+            color: #ecf0f1;
+            font-family: 'Orbitron', sans-serif;
+            padding: 20px;
+        }
+
+        /* 1. IMÁGENES RESPONSIVAS 
+           Usamos max-width: 100% para que la imagen nunca sea más grande que su padre. */
+        .img-tactica {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid var(--vox-gold);
+            filter: sepia(100%) hue-rotate(90deg) brightness(1.2); /* Efecto radar verde */
+            margin-bottom: 20px;
+        }
+
+        /* 2. EL CONTENEDOR FLEXIBLE (Grid) */
+        .grid-leccion {
+            display: grid;
+            /* Por defecto: 1 columna (móvil) */
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        /* 3. MEDIA QUERIES: La magia del cambio de forma */
+        /* "Cuando la pantalla mida más de 768px (Tablets/PC)..." */
+        @media (min-width: 768px) {
+            .grid-leccion {
+                /* Cambiamos a 2 columnas */
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .titulo-imperial {
+                font-size: 3.5rem; /* Texto más grande en PC */
+            }
+        }
+
+        .card-vox {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #333;
+            padding: 20px;
+            border-left: 4px solid var(--vox-gold);
+        }
+
+        .nota-informativa {
+            background: #960018; /* Rojo sangre */
+            color: white;
+            padding: 10px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="text-center mb-5">
+            <h1 class="titulo-imperial">SISTEMA VOX-A11y</h1>
+            <p class="nota-informativa">Estado: Conexión Estable - Adaptación Activa</p>
+        </header>
+
+        <main class="grid-leccion">
+            
+            <section class="card-vox">
+                <h2><i class="fas fa-book-dead"></i> El Concepto</h2>
+                <p>En el diseño responsivo, no diseñamos para un dispositivo, sino para el <strong>contenido</strong>.</p>
+                
+                
+                
+                <p>Usamos "Breakpoints" (puntos de ruptura). Son las medidas exactas donde el diseño cambia para no romperse. Lo ideal es el enfoque <em>Mobile First</em>: diseñar primero para el móvil y luego añadir complejidad.</p>
+            </section>
+
+            <section class="card-vox">
+                <h2><i class="fas fa-Microchip"></i> Visualización Táctica</h2>
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80" 
+                     alt="Circuito tecnológico Imperial" class="img-tactica">
+                
+                
+                
+                <p>Mira esta imagen. Si achicas la ventana del navegador, verás que la imagen se encoge contigo. Eso es <code>max-width: 100%</code> en acción.</p>
+            </section>
+
+            <section class="card-vox">
+                <h3>Unidades de Medida</h3>
+                <table class="table table-dark table-hover" style="font-size: 0.8rem;">
+                    <thead>
+                        <tr>
+                            <th>Unidad</th>
+                            <th>Uso en el Frente</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>%</code></td><td>Anchos relativos al padre.</td></tr>
+                        <tr><td><code>vw / vh</code></td><td>Relativo al tamaño de la pantalla.</td></tr>
+                        <tr><td><code>rem</code></td><td>Tamaño de fuente global.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="card-vox" style="border-left-color: #e74c3c;">
+                <h3><i class="fas fa-exclamation-triangle"></i> Orden del Día</h3>
+                <p>Tu misión es abrir este archivo en tu navegador y presionar <code>F12</code>. Activa el modo móvil y observa cómo las dos columnas se convierten en una.</p>
+                <button class="btn btn-warning w-100">CONFIRMAR LECTURA</button>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

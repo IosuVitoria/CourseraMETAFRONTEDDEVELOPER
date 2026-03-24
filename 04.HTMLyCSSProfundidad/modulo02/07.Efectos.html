@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Efectos Prohibidos - CSS Mastery</title>
+    <style>
+        :root {
+            --naranja: #ff9800;
+            --azul: #2196f3;
+            --negro: #1a1a1a;
+            --blanco: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contenedor-efecto {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h2 { border-bottom: 2px solid var(--naranja); padding-bottom: 10px; }
+
+        /* --- 1. BOX SHADOW (Sombras de Chakra) --- */
+        .caja-sombra {
+            width: 100px;
+            height: 100px;
+            background: var(--naranja);
+            margin: 20px auto;
+            /* desplazamiento-x | desplazamiento-y | desenfoque | propagación | color */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5), 0 0 15px var(--naranja);
+        }
+
+        /* --- 2. TEXT SHADOW (Resplandor) --- */
+        .texto-brillante {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 0px var(--azul), 0 0 10px var(--azul);
+        }
+
+        /* --- 3. TRANSFORM (Jutsu de Movimiento) --- */
+        .caja-transform {
+            width: 100px;
+            height: 100px;
+            background: var(--azul);
+            margin: 20px auto;
+            transition: transform 0.5s;
+        }
+
+        .caja-transform:hover {
+            /* Combinación de rotación, escala e inclinación */
+            transform: rotate(45deg) scale(1.2) skew(10deg);
+        }
+
+        /* --- 4. FILTERS (Genjutsu Visual) --- */
+        .caja-filtro {
+            width: 150px;
+            height: 150px;
+            background: url('https://via.placeholder.com/150') center/cover;
+            margin: 20px auto;
+            filter: grayscale(100%) sepia(50%);
+            transition: 0.5s;
+        }
+
+        .caja-filtro:hover {
+            filter: grayscale(0%) brightness(1.2) contrast(1.1) drop-shadow(0 0 10px white);
+        }
+
+        /* --- 5. GRADIENTS (Mezcla de Chakra) --- */
+        .caja-degradado {
+            height: 100px;
+            background: linear-gradient(45deg, var(--naranja), var(--rojo-oscuro, #e74c3c));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- 6. ANIMATIONS (Taijutsu Fluido) --- */
+        @keyframes flotar {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        .animacion-infinita {
+            font-size: 3rem;
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        /* --- 7. BACKDROP FILTER (Cristal Esmerilado) --- */
+        .cristal {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px); /* Desenfoque del fondo */
+            -webkit-backdrop-filter: blur(10px);
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏮 Catálogo de Efectos Maestros 🏮</h1>
+
+    <div class="contenedor-efecto">
+        <h2>1. Sombras (Box & Text Shadow)</h2>
+        <div class="caja-sombra"></div>
+        <p class="texto-brillante">TEXTO ILUMINADO</p>
+    </div>
+
+    <div class="contenedor-efecto">
+        <h2>2. Transformaciones (Transform)</h2>
+        <p>Pasa el ratón para ver la deformación:</p>
+        <div class="caja-transform"></div>
+    </div>
+
+    <div class="contenedor-efecto">
+        <h2>3. Filtros (Filters)</h2>
+        <div class="caja-filtro"></div>
+        <p>Convierte imágenes a blanco y negro, sepia o dales brillo.</p>
+    </div>
+
+    <div class="contenedor-efecto">
+        <h2>4. Degradados (Gradients)</h2>
+        <div class="caja-degradado">Energía Pura</div>
+    </div>
+
+    <div class="contenedor-efecto">
+        <h2>5. Animaciones (@keyframes)</h2>
+        <div class="animacion-infinita">🌀</div>
+        <p>Movimiento constante sin intervención del usuario.</p>
+    </div>
+
+    <div class="contenedor-efecto">
+        <div class="cristal">
+            <h2>6. Efecto Cristal (Glassmorphism)</h2>
+            <p>Usa <code>backdrop-filter</code> para desenfocar lo que hay detrás, como un cristal empañado.</p>
+        </div>
+    </div>
+
+</body>
+</html>

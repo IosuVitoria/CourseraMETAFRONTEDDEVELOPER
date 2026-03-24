@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master en Selectores Combinados - Konoha</title>
+    <style>
+        :root {
+            --naranja: #ff9800;
+            --azul: #2196f3;
+            --rojo: #e74c3c;
+            --texto: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f4f4;
+            padding: 40px;
+            color: var(--texto);
+        }
+
+        .aldea {
+            background: white;
+            padding: 20px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+        }
+
+        /* 1. SELECTOR DESCENDIENTE (Espacio) */
+        /* "Cualquier <p> que esté dentro de .aldea, sin importar el nivel" */
+        .aldea p {
+            color: #777;
+        }
+
+        /* 2. SELECTOR DE HIJO DIRECTO (>) */
+        /* "Solo los <strong> que son hijos inmediatos de .aldea" */
+        .aldea > strong {
+            color: var(--rojo);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* 3. SELECTOR DE HERMANO ADYACENTE (+) */
+        /* "El primer <span> que aparezca justo después de un <h2>" */
+        h2 + span {
+            background-color: yellow;
+            font-weight: bold;
+        }
+
+        /* 4. SELECTOR DE HERMANO GENERAL (~) */
+        /* "Todos los <div> que sean hermanos de .referencia y vayan después" */
+        .referencia ~ div {
+            border-left: 3px solid var(--azul);
+            padding-left: 10px;
+            margin-top: 5px;
+        }
+
+        /* 5. SELECTOR DE ATRIBUTO ([]) */
+        /* "Elementos que tengan el atributo 'target'" */
+        a[target] {
+            color: var(--naranja);
+            text-decoration: none;
+        }
+
+        /* ESTILOS EXTRA PARA VISUALIZACIÓN */
+        section { margin-bottom: 30px; padding: 10px; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+    <div class="aldea">
+        <h1>Entrenamiento de Combinaciones</h1>
+
+        <section>
+            <h2>1. Descendiente vs Hijo</h2>
+            <strong>Soy hijo directo (Rojo)</strong>
+            <div>
+                <strong>No soy hijo directo, soy descendiente (Gris por el p heredado)</strong>
+                <p>Soy un párrafo descendiente de la aldea.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Adyacente (+)</h2>
+            <span>Soy el hermano de arriba (No tengo estilo especial)</span>
+            <h2>Título Maestro</h2>
+            <span>Soy el hermano de abajo (+) ¡Tengo fondo amarillo!</span>
+        </section>
+
+        <section>
+            <h2 class="referencia">3. Hermano General (~)</h2>
+            <div>Hermano 1 (Tengo borde azul)</div>
+            <div>Hermano 2 (Tengo borde azul)</div>
+            <p>Yo no soy un div, no me afecta.</p>
+            <div>Hermano 3 (Tengo borde azul)</div>
+        </section>
+
+        <section>
+            <h2>4. Atributos</h2>
+            <a href="#">Enlace normal</a> | 
+            <a href="#" target="_blank">Enlace con target (Naranja)</a>
+        </section>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Selectores - El Camino del Ninja</title>
+    <style>
+        :root {
+            --naranja: #ff9800;
+            --rojo: #e74c3c;
+            --gris: #2c3e50;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+
+        .contenedor {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* 1. SELECTOR UNIVERSAL: Afecta a todos los elementos */
+        * {
+            transition: all 0.3s ease;
+        }
+
+        /* 2. SELECTOR DE ETIQUETA: Afecta a todos los <h2> */
+        h2 {
+            color: var(--gris);
+            border-bottom: 2px solid var(--naranja);
+            display: inline-block;
+        }
+
+        /* 3. SELECTOR DE CLASE: Usa el punto (.) */
+        .mision-especial {
+            background-color: #fff3e0;
+            padding: 10px;
+            border-left: 5px solid var(--naranja);
+            margin: 10px 0;
+        }
+
+        /* 4. SELECTOR DE ID: Usa la almohadilla (#). Solo para UNO. */
+        #hokage-solo-uno {
+            font-weight: bold;
+            text-transform: uppercase;
+            color: var(--rojo);
+        }
+
+        /* 5. SELECTOR DESCENDIENTE: Espacio entre selectores. 
+           "Busca los <span> que estén DENTRO de un .contenedor" */
+        .contenedor span {
+            text-decoration: underline;
+        }
+
+        /* 6. SELECTOR COMBINADO (Multiplex): Sin espacio.
+           "Busca el elemento que tenga clase .ninja Y clase .rango-s" */
+        .ninja.rango-s {
+            color: purple;
+            font-size: 1.2rem;
+        }
+
+        /* 7. PSEUDO-CLASES: Estados especiales (:) */
+        
+        /* Cuando pasas el ratón por encima */
+        .boton-jutsu:hover {
+            background-color: var(--naranja);
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Seleccionar el primer hijo de una lista */
+        li:first-child {
+            font-weight: bold;
+            color: blue;
+        }
+
+        /* Seleccionar elementos impares de una lista */
+        li:nth-child(odd) {
+            background-color: #eee;
+        }
+
+        /* ESTILOS DE APOYO */
+        .boton-jutsu {
+            border: 2px solid var(--naranja);
+            padding: 5px 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>🎯 Selectores de Konoha</h1>
+
+        <section>
+            <h2>Básicos</h2>
+            <p>Este es un selector de etiqueta (p).</p>
+            <div class="mision-especial">Esto es una clase (.mision-especial).</div>
+            <div id="hokage-solo-uno">Esto es un ID (#hokage-solo-uno).</div>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Combinaciones y Jerarquía</h2>
+            <p>Dentro de este contenedor hay un <span>texto subrayado</span> por selector descendiente.</p>
+            <p class="ninja rango-s">Ninja de Rango S (Selector combinado .ninja.rango-s)</p>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Listas y Pseudo-clases</h2>
+            <ul>
+                <li>Primero (li:first-child)</li>
+                <li>Segundo (Gris por nth-child odd)</li>
+                <li>Tercero (li:nth-child odd)</li>
+                <li>Cuarto</li>
+            </ul>
+            <div class="boton-jutsu">Pasa el ratón (hover)</div>
+        </section>
+    </div>
+
+</body>
+</html>

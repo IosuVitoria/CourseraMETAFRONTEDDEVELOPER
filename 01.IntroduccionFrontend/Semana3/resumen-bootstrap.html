@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap 5: Resumen Total</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { background-color: #f4f4f9; padding-top: 70px; }
+        .demo-box { background: #e9ecef; border: 1px solid #dee2e6; padding: 10px; text-align: center; margin-bottom: 10px; }
+        .section-title { border-left: 5px solid #0d6efd; padding-left: 15px; margin: 40px 0 20px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Bootstrap Academy</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#grid">Rejilla</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ui">Interfaz</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#utilidades">Utilidades</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <h2 id="grid" class="section-title">1. Rejilla Responsiva (Breakpoints)</h2>
+        <p class="text-muted">Cambia el tamaño de tu navegador para ver cómo se mueven las cajas.</p>
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-4"><div class="demo-box">Columna A (md-6 / lg-4)</div></div>
+            <div class="col-12 col-md-6 col-lg-4"><div class="demo-box">Columna B (md-6 / lg-4)</div></div>
+            <div class="col-12 col-md-12 col-lg-4"><div class="demo-box">Columna C (md-12 / lg-4)</div></div>
+        </div>
+
+        <h2 id="ui" class="section-title">2. Componentes de UI</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm p-3">
+                    <h5>Botones y Estados</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-primary">Principal</button>
+                        <button class="btn btn-secondary">Secundario</button>
+                        <button class="btn btn-success">Éxito</button>
+                        <button class="btn btn-danger">Peligro</button>
+                        <button class="btn btn-outline-warning">Aviso</button>
+                        <button class="btn btn-info btn-sm">Pequeño</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm p-3">
+                    <h5>Alertas y Distintivos</h5>
+                    <div class="alert alert-primary py-2">Esto es una alerta de sistema.</div>
+                    <div>
+                        <span class="badge bg-primary">Nuevo</span>
+                        <span class="badge rounded-pill bg-success">Completado</span>
+                        <span class="badge bg-dark">v5.3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 id="utilidades" class="section-title">3. Utilidades (CSS sin escribir CSS)</h2>
+        <div class="bg-white border rounded p-4 shadow-sm">
+            <p class="m-0">Bootstrap te da cientos de clases de utilidad:</p>
+            <ul class="row mt-3 list-unstyled">
+                <li class="col-6 col-md-3"><code>m-3</code> (Margin)</li>
+                <li class="col-6 col-md-3"><code>p-4</code> (Padding)</li>
+                <li class="col-6 col-md-3"><code>shadow</code> (Sombra)</li>
+                <li class="col-6 col-md-3"><code>rounded</code> (Bordes)</li>
+                <li class="col-6 col-md-3"><code>fw-bold</code> (Negrita)</li>
+                <li class="col-6 col-md-3"><code>text-center</code> (Alineación)</li>
+                <li class="col-6 col-md-3"><code>d-flex</code> (Flexbox)</li>
+                <li class="col-6 col-md-3"><code>w-100</code> (Ancho 100%)</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <p class="small">Referencia Rápida Bootstrap &bull; 2026</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Maestro de CSS Grid - Konoha</title>
+    <style>
+        :root {
+            --naranja: #ff9800;
+            --azul: #2196f3;
+            --verde: #4caf50;
+            --fondo: #f4f4f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--fondo);
+            padding: 20px;
+        }
+
+        .seccion {
+            background: white;
+            padding: 20px;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* 1. EL CONTENEDOR GRID (El Mapa) */
+        .grid-container {
+            display: grid; /* ACTIVAR EL JUTSU DE CONSTRUCCIÓN */
+            background-color: #ddd;
+            padding: 10px;
+            border: 2px solid #333;
+            gap: 10px; /* Espacio entre celdas */
+        }
+
+        .item {
+            background-color: var(--azul);
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* --- TÉCNICAS DE GRID --- */
+
+        /* 2. Columnas de tamaño fijo vs flexible */
+        .grid-basico {
+            grid-template-columns: 200px 1fr 1fr; 
+            /* 1ra col: 200px | 2da y 3ra col: se reparten el resto (fracciones) */
+        }
+
+        /* 3. El poder de repeat() */
+        .grid-repeat {
+            grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+        }
+
+        /* 4. Combinar Celdas (Spanning) */
+        .item-grande {
+            background-color: var(--naranja);
+            grid-column: span 2; /* Ocupa 2 columnas */
+            grid-row: span 2;    /* Ocupa 2 filas */
+        }
+
+        /* 5. Áreas con Nombres (Nivel Kage) */
+        .layout-aldea {
+            display: grid;
+            grid-template-areas: 
+                "header header header"
+                "nav main aside"
+                "footer footer footer";
+            grid-template-columns: 150px 1fr 150px;
+            grid-template-rows: 60px 200px 60px;
+        }
+
+        .h { grid-area: header; background: var(--naranja); }
+        .n { grid-area: nav; background: var(--verde); }
+        .m { grid-area: main; background: var(--azul); }
+        .a { grid-area: aside; background: var(--verde); }
+        .f { grid-area: footer; background: #333; }
+
+    </style>
+</head>
+<body>
+
+    <h1>🏰 El Arte del CSS Grid 🏰</h1>
+
+    <div class="seccion">
+        <h2>1. Columnas y Fracciones (fr)</h2>
+        <p><code>grid-template-columns: 200px 1fr 1fr;</code></p>
+        <div class="grid-container grid-basico">
+            <div class="item">200px</div>
+            <div class="item">1fr</div>
+            <div class="item">1fr</div>
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>2. Combinar Celdas (span)</h2>
+        <p>Un elemento puede ocupar varias celdas como si fuera una habitación grande.</p>
+        <div class="grid-container grid-repeat">
+            <div class="item item-grande">Soy Grande (span 2x2)</div>
+            <div class="item">Celda</div>
+            <div class="item">Celda</div>
+            <div class="item">Celda</div>
+            <div class="item">Celda</div>
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>3. Grid Template Areas (Estructura de Aldea)</h2>
+        <p>Nombramos las zonas para crear un layout completo fácilmente.</p>
+        <div class="layout-aldea">
+            <div class="item h">Header (Oficina Hokage)</div>
+            <div class="item n">Nav</div>
+            <div class="item m">Main (Campo Entrenamiento)</div>
+            <div class="item a">Aside</div>
+            <div class="item f">Footer</div>
+        </div>
+    </div>
+
+</body>
+</html>

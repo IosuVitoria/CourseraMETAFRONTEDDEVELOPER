@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bloque vs Inline - Guía para Principiantes</title>
+    <style>
+        /* RESET BÁSICO */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            padding: 40px;
+            background-color: #f8f9fa;
+        }
+
+        .contenedor {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #2c3e50; margin-bottom: 20px; }
+
+        /* ESTILOS DE BLOQUE */
+        .caja-bloque {
+            background-color: #3498db; /* Azul */
+            color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #2980b9;
+            /* Nota: Los bloques ocupan el 100% de ancho por defecto */
+        }
+
+        /* ESTILOS EN LÍNEA */
+        .etiqueta-en-linea {
+            background-color: #e67e22; /* Naranja */
+            color: white;
+            padding: 5px 10px;
+            border: 2px solid #d35400;
+            /* Nota: Verás que el ancho se adapta al texto */
+        }
+
+        .separador {
+            margin: 40px 0;
+            border-top: 2px dashed #ccc;
+        }
+
+        code {
+            background: #eee;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h1>Diferencias de Visualización</h1>
+
+    <section>
+        <h2>1. Elementos de Bloque (<code>display: block</code>)</h2>
+        <p>Mira estas cajas azules. Cada una ocupa todo el renglón aunque el texto sea corto:</p>
+        
+        <div class="caja-bloque">Soy un bloque (div)</div>
+        <div class="caja-bloque">Yo también, y obligo a mi vecino a bajar.</div>
+    </section>
+
+    <div class="separador"></div>
+
+    <section>
+        <h2>2. Elementos en Línea (<code>display: inline</code>)</h2>
+        <p>Estas etiquetas naranjas se quedan una al lado de la otra, como palabras en un libro:</p>
+        
+        <span class="etiqueta-en-linea">Soy inline (span)</span>
+        <span class="etiqueta-en-linea">Yo también</span>
+        <span class="etiqueta-en-linea">Y yo</span>
+        
+        <p style="margin-top:15px;">
+            Si intento ponerle <code>width: 500px</code> a estas etiquetas naranjas, <strong>no pasará nada</strong>. Los elementos inline no aceptan anchos manuales.
+        </p>
+    </section>
+
+</div>
+
+</body>
+</html>

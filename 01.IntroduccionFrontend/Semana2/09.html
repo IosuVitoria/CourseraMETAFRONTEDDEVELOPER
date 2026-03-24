@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accesibilidad Web en Ciencia</title>
+    <style>
+        /* CSS enfocado en accesibilidad: buen contraste y fuentes legibles */
+        body {
+            font-family: Arial, Helvetica, sans-serif; /* Fuentes sin serifa son más fáciles de leer */
+            line-height: 1.8;
+            color: #212121; /* Alto contraste sobre fondo claro */
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #fcfcfc;
+        }
+
+        .a11y-card {
+            background: white;
+            padding: 30px;
+            border: 2px solid #2c3e50;
+            border-radius: 8px;
+        }
+
+        /* Indicador de enfoque visual (Focus) para navegación por teclado */
+        :focus {
+            outline: 4px solid #f1c40f;
+            outline-offset: 4px;
+        }
+
+        h1, h2 { color: #1a5276; }
+        
+        .nota-accesible {
+            background: #e8f6f3;
+            border-left: 6px solid #1abc9c;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        /* Estilo para botones accesibles */
+        .btn-check {
+            background-color: #1a5276;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Ocultar elementos visualmente pero dejarlos para lectores de pantalla */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+<main class="a11y-card">
+    <header>
+        <h1>Accesibilidad: El Diseño Universal</h1>
+        <p>Una web accesible ayuda a todos, incluyendo a personas mayores o alguien que navega bajo la luz directa del sol.</p>
+    </header>
+
+    
+
+    <section>
+        <h2>1. Estructura Semántica</h2>
+        <p>Usa las etiquetas correctas (<code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code>). Esto ayuda a los lectores de pantalla a entender dónde están.</p>
+        
+        <div class="nota-accesible">
+            <strong>Regla de oro:</strong> Nunca uses un <code>&lt;div&gt;</code> si existe una etiqueta con significado (como <code>&lt;button&gt;</code> o <code>&lt;header&gt;</code>).
+        </div>
+    </section>
+
+    <section>
+        <h2>2. Atributos ARIA y Roles</h2>
+        <p>Cuando el HTML no es suficiente, usamos ARIA (Accessible Rich Internet Applications).</p>
+        
+        <button class="btn-check" aria-label="Descargar PDF con los resultados del ADN">
+            Descargar Resultados
+        </button>
+        <p><small>(Un lector de pantalla leerá la descripción larga, no solo el texto del botón).</small></p>
+    </section>
+
+    <section>
+        <h2>3. Imágenes y Texto Alternativo (Alt)</h2>
+        <p>En biología, los diagramas son complejos. El `alt` debe describir la función de la imagen.</p>
+        
+        
+
+        <div style="text-align: center;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Célula_Animal.jpg/300px-Célula_Animal.jpg" 
+                 alt="Diagrama de una célula animal mostrando el núcleo, mitocondrias y citoplasma.">
+        </div>
+    </section>
+
+    <section>
+        <h2>4. Contraste de Color</h2>
+        <p>El texto debe ser fácil de leer. La relación de contraste mínima recomendada es de <strong>4.5:1</strong>.</p>
+        
+        <div style="background-color: #27ae60; color: white; padding: 10px; border-radius: 4px;">
+            Texto blanco sobre verde oscuro: <strong>Pasa la prueba (Accesible)</strong>
+        </div>
+        <div style="background-color: #27ae60; color: #a9dfbf; padding: 10px; border-radius: 4px; margin-top: 5px;">
+            Texto verde claro sobre verde oscuro: <strong>Falla la prueba (Difícil de leer)</strong>
+        </div>
+    </section>
+
+    <footer>
+        <hr>
+        <p>Dato curioso: El 15% de la población mundial vive con alguna forma de discapacidad. Hacer tu código accesible es llegar a millones de personas más.</p>
+    </footer>
+</main>
+
+</body>
+</html>

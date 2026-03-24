@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master en Box Model y CSS Grid</title>
+    <style>
+        /* PARTE 1: RESET Y CONFIGURACIÓN GLOBAL
+           -----------------------------------------------------------------
+        */
+        * {
+            /* EL TRUCO MÁS IMPORTANTE: 
+               'border-box' hace que el Padding y el Borde NO sumen tamaño extra a la caja. 
+               Si dices que mide 300px, medirá 300px exactos. */
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #f0f2f5;
+            padding: 20px;
+            color: #333;
+        }
+
+        /* PARTE 2: EL MODELO DE CAJA (BOX MODEL)
+           Utilizamos metodología BEM (Bloque__Elemento)
+           -----------------------------------------------------------------
+        */
+        .seccion-caja {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem; /* Espacio INTERNO de la sección */
+            margin-bottom: 40px; /* Espacio EXTERNO inferior */
+            border: 1px solid #ddd;
+        }
+
+        /*  */
+
+        .caja-demo {
+            /* 1. CONTENIDO: El tamaño que definimos aquí */
+            width: 100%;
+            max-width: 500px;
+            
+            /* 2. RELLENO (Padding): Espacio entre el texto y el borde */
+            padding: 30px; 
+            
+            /* 3. BORDE (Border): La línea que envuelve la caja */
+            border: 10px solid #3498db; 
+            
+            /* 4. MARGEN (Margin): El espacio que empuja a otros elementos lejos */
+            margin: 20px auto; 
+
+            background-color: #ebf5fb;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* PARTE 3: CSS GRID (LA ESTRUCTURA 2D)
+           -----------------------------------------------------------------
+        */
+        .contenedor-grid {
+            /* Activamos el modo rejilla */
+            display: grid;
+
+            /* DEFINICIÓN DE COLUMNAS:
+               Creamos 3 columnas. 
+               '1fr' significa 1 fracción del espacio. 
+               Aquí las 3 medirán lo mismo. */
+            grid-template-columns: repeat(3, 1fr);
+
+            /* DEFINICIÓN DE FILAS:
+               La primera fila mide 80px, la segunda se adapta al contenido. */
+            grid-template-rows: 80px auto;
+
+            /* GAP: El espacio entre las celdas (filas y columnas) */
+            gap: 20px;
+            
+            background: #e5e7e9;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        /*  */
+
+        /* Estilo base para los hijos del Grid */
+        .contenedor-grid__item {
+            background: #27ae60;
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        /* POSICIONAMIENTO ESPECÍFICO EN EL GRID */
+        .contenedor-grid__item--cabecera {
+            /* Queremos que ocupe desde la línea 1 hasta la 4 (toda la fila) */
+            grid-column: 1 / 4;
+            background: #1e8449;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        .contenedor-grid__item--largo {
+            /* Ocupa 2 filas hacia abajo */
+            grid-row: span 2;
+            background: #21618c;
+        }
+
+        /* Títulos de ayuda */
+        .titulo-guia {
+            color: #2c3e50;
+            margin: 20px 0 10px 0;
+            border-left: 5px solid #3498db;
+            padding-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align: center; margin-bottom: 30px;">Guía Visual: Box Model & Grid</h1>
+
+    <section class="seccion-caja">
+        <h2 class="titulo-guia">1. El Modelo de Caja</h2>
+        <p>Todo en HTML es una caja. Mira cómo el padding separa el texto del borde azul:</p>
+        
+        <div class="caja-demo">
+            ¡Soy una caja! <br>
+            Tengo Padding, Borde y Margen.
+        </div>
+        
+        <p style="font-size: 0.8rem; color: #666;">
+            * El espacio azul claro es el <strong>Padding</strong>. <br>
+            * La línea azul oscuro es el <strong>Borde</strong>. <br>
+            * El espacio fuera de la línea es el <strong>Margen</strong>.
+        </p>
+    </section>
+
+    <section class="seccion-caja">
+        <h2 class="titulo-guia">2. Estructura con CSS Grid</h2>
+        <p>Aquí controlamos las filas y columnas. Fíjate cómo los elementos se posicionan solos:</p>
+
+        <div class="contenedor-grid">
+            <div class="contenedor-grid__item contenedor-grid__item--cabecera">
+                Cabecera del Sistema (grid-column: 1/4)
+            </div>
+
+            <div class="contenedor-grid__item contenedor-grid__item--largo">
+                Sensor Lateral (span 2 filas)
+            </div>
+
+            <div class="contenedor-grid__item">Muestra de ADN 01</div>
+            <div class="contenedor-grid__item">Muestra de ADN 02</div>
+            <div class="contenedor-grid__item">Muestra de ADN 03</div>
+            <div class="contenedor-grid__item">Muestra de ADN 04</div>
+        </div>
+    </section>
+
+</body>
+</html>

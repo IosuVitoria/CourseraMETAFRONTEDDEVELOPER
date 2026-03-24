@@ -1,0 +1,58 @@
+:root {
+    --gold: #f1c40f;
+    --blood-red: #8e0000;
+    --console-green: #00ff41;
+    --dark-void: #0a0a0a;
+}
+
+body {
+    background-color: var(--dark-void);
+    color: var(--console-green);
+    font-family: 'Courier New', Courier, monospace;
+    padding: 20px;
+    border: 5px double var(--blood-red);
+}
+
+header {
+    text-align: center;
+    border-bottom: 2px solid var(--gold);
+    margin-bottom: 30px;
+}
+
+h1 { color: var(--gold); text-shadow: 2px 2px black; }
+
+.data-block {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--gold);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px rgba(241, 196, 15, 0.2);
+}
+
+.organo {
+    cursor: pointer;
+    list-style: none;
+    padding: 10px;
+    border-left: 3px solid var(--gold);
+    margin: 5px 0;
+    transition: 0.3s;
+}
+
+.organo:hover {
+    background: var(--blood-red);
+    color: white;
+}
+
+.monitor-normal { border: 2px solid var(--console-green); padding: 10px; }
+.furia-negra { 
+    background-color: var(--blood-red); 
+    color: white; 
+    font-weight: bold;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}

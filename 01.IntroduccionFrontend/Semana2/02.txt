@@ -1,0 +1,72 @@
+ç
+​
+Introducción:
+
+En este laboratorio, creará un documento HTML simple y luego lo verá en un navegador web utilizando un servidor local.
+
+Objetivo:
+
+El objetivo de este laboratorio es presentarle los conceptos básicos para crear un documento HTML válido y comprender su estructura. Al final de este laboratorio, habrá creado una página HTML simple que muestra texto y habrá aprendido a previsualizarla en un navegador web utilizando un servidor local. Este laboratorio proporciona las habilidades básicas en HTML, que son esenciales para cualquier viaje de desarrollo web.  
+
+Objetivos:
+
+Comprender la estructura de un documento HTML.
+
+Crear y estructurar un documento HTML.
+
+Previsualizar el documento HTML en el navegador.
+
+Instrucciones:
+
+Parte 1: Crear el Documento HTML:
+Abra el archivo index.html presente en la carpeta PROYECTO. Aquí es donde escribirá su código HTML.
+
+Inicie el documento: Comience especificando el tipo de documento, asegurándose de que el navegador reconoce este archivo como un documento HTML5. 
+
+Añada el elementoHTML en la línea siguiente. Este será el elemento raíz del documento. 
+
+Añada el elementohead dentro del elementohtml. El elementohead contiene datos sobre el documento HTML que no se muestran en el navegador web. 
+
+Añada el elementotitle dentro del elementohead. 
+
+Añada el texto"Mi primer documento HTML" dentro del elementotitle. El contenido del elementotitle se mostrará en la pestaña del navegador web.  
+
+Añada el elementobody. El elemento body contiene todo el contenido visualizable de la página web.  Añada el texto "He creado correctamente mi primer documento" dentro del elementobody.
+
+Después de modificar correctamente el archivo index.html , vaya a Archivo > Guardar para guardar los cambios en el archivo.
+
+Parte 2: Visualización de su documento HTML en el navegador: 
+Inicie el servidor en vivo:
+
+En la parte inferior derecha del editor, haga clic en el botón Go Live.
+
+Una vez que el servidor esté en funcionamiento, verá un número de puerto expuesto(por ejemplo, 5500). Esto significa que su servidor está activo.
+
+Abra la vista previa del navegador: En la parte central izquierda del editor, haga clic en el botón Vista previa del navegador para abrir una nueva pestaña Vista previa del navegador.
+
+Introduzca la URL en el navegador: En el navegador, introduzca el siguiente formato de URL (sustituyendo <puerto expuesto> por el número de puerto real que se muestra en el editor): http://localhost:<exposed port>
+
+Compruebe que se muestra la página web: Una vez introducida la URL correctamente, la página web se cargará, y deberías ver el texto:"He creado correctamente mi primer documento" en la página.
+
+Cierre el servidor después de completar el laboratorio: Una vez que hayas terminado con el laboratorio, asegúrate de cerrar el servidor para liberar el puerto: 
+
+Haga clic en el número de puerto expuesto(por ejemplo, 5500) en la parte inferior derecha de VSCode. 
+
+Deberías ver una notificación confirmando que el servidor está ahora fuera de línea (detenido). 
+
+Puntos clave:
+La declaración DOCTYPE es esencial para establecer el tipo de documento en HTML5.
+
+Los documentos HTML tienen una estructura específica que incluye los elementos <html>, <head> y <body>.
+
+El elemento <title> dentro del <head> especifica el título de la página en la pestaña del navegador.
+
+El texto que se muestra en la página web debe estar dentro del elemento <body>, utilizando etiquetas apropiadas como <p> para los párrafos.
+
+Paso final: Envíe su código:
+
+Vaya a Archivo > Guardar para asegurarse de que su trabajo está guardado.
+
+Envíe su tarea: Haga clic en el botón"Enviar tarea" de la barra de herramientas del laboratorio.  
+
+Su código se autocalificará y en breve podrá ver los comentarios en la pestaña Calificaciones.

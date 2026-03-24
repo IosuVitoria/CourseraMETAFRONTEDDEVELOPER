@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularios en HTML - Biología</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f3;
+            color: #2c3e50;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        h1 { color: #27ae60; border-bottom: 2px solid #27ae60; padding-bottom: 10px; }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #34495e;
+        }
+        input[type="text"], 
+        input[type="date"], 
+        select, 
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dcdde1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            padding: 5px 0;
+        }
+        button {
+            background-color: #27ae60;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover { background-color: #219150; }
+        code { background: #f1f2f6; padding: 2px 4px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="form-card">
+    <h1>Registro de Muestras</h1>
+    <p>Los formularios usan la etiqueta <code>&lt;form&gt;</code> para agrupar diferentes tipos de entrada de datos (<code>&lt;input&gt;</code>).</p>
+
+    
+
+    <form>
+        <div class="form-group">
+            <label for="especie">Nombre de la Especie:</label>
+            <input type="text" id="especie" name="especie" placeholder="Ej: Panthera onca">
+        </div>
+
+        <div class="form-group">
+            <label for="fecha">Fecha de Observación:</label>
+            <input type="date" id="fecha" name="fecha">
+        </div>
+
+        <div class="form-group">
+            <label for="reino">Reino Biológico:</label>
+            <select id="reino" name="reino">
+                <option value="animal">Animalia</option>
+                <option value="plantae">Plantae</option>
+                <option value="fungi">Fungi</option>
+                <option value="protista">Protista</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Estado del Espécimen:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="estado" value="vivo"> Vivo</label>
+                <label><input type="radio" name="estado" value="muerto"> Preservado</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="notas">Descripción del Hábitat:</label>
+            <textarea id="notas" name="notas" rows="4" placeholder="Describe el entorno..."></textarea>
+        </div>
+
+        <button type="button" onclick="alert('¡Muestra registrada con éxito!')">Enviar Datos</button>
+    </form>
+</div>
+
+</body>
+</html>

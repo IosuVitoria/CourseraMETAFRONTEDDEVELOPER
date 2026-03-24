@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warhammer 40K: Tactical Simulator</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --marine-green: #1e3d2b; --ork-green: #44532a;
+            --gold: #f1c40f; --blood: #960018; --void: #050b14;
+        }
+        body { background-color: var(--void); color: #d1d1d1; font-family: 'Courier New', monospace; }
+        
+        /* Contenedores de Rejilla */
+        .battle-sector { 
+            min-height: 250px; border: 2px solid #333; background: rgba(255,255,255,0.03);
+            margin-bottom: 15px; position: relative; transition: 0.3s;
+        }
+        .battle-sector:hover { border-color: var(--gold); }
+
+        /* Unidades */
+        .unit-card {
+            padding: 8px; margin: 4px; border-radius: 4px; cursor: grab;
+            font-size: 0.7rem; font-weight: bold; width: 110px; text-align: center;
+        }
+        .marine { background: var(--marine-green); color: var(--gold); border: 2px solid var(--gold); shadow: 0 0 5px var(--gold); }
+        .ork { background: var(--ork-green); color: white; border: 2px solid #000; }
+
+        /* Consola de Datos */
+        #vox-log { 
+            height: 200px; overflow-y: scroll; background: #000; 
+            color: #0f0; padding: 10px; border: 1px solid #333; font-size: 0.8rem;
+        }
+        .stat-badge { font-size: 0.6rem; background: rgba(0,0,0,0.5); padding: 2px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid p-4">
+    <div class="row">
+        <aside class="col-lg-3 bg-dark p-3 border-end border-danger">
+            <h2 class="h5 text-danger"><i class="fas fa-hammer"></i> ARMORIUM VULKAN</h2>
+            <hr>
+            
+            <p class="small text-warning">1. Crear Sector Táctico:</p>
+            <div class="btn-group w-100 mb-4">
+                <button class="btn btn-outline-warning btn-sm" onclick="addSector('col-md-6')">MD-6</button>
+                <button class="btn btn-outline-warning btn-sm" onclick="addSector('col-md-4')">MD-4</button>
+                <button class="btn btn-outline-warning btn-sm" onclick="addSector('col-md-3')">MD-3</button>
+            </div>
+
+            <p class="small text-warning">2. Desplegar Refuerzos:</p>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+                <div class="unit-card marine" draggable="true" ondragstart="drag(event)" id="sm-1" data-type="marine" data-ha="3" data-f="4" data-r="4" data-h="2" data-s="3">
+                    <i class="fas fa-shield-alt"></i> SALAMANDRA
+                    <div class="stat-badge">H:2 S:3+</div>
+                </div>
+                <div class="unit-card ork" draggable="true" ondragstart="drag(event)" id="ork-1" data-type="ork" data-ha="4" data-f="4" data-r="5" data-h="1" data-s="6">
+                    <i class="fas fa-biohazard"></i> ORKO GOFF
+                    <div class="stat-badge">H:1 S:6+</div>
+                </div>
+            </div>
+
+            <button class="btn btn-danger w-100 py-3 fw-bold" onclick="resolveCombat()">
+                <i class="fas fa-dice"></i> INICIAR FASE DE COMBATE
+            </button>
+        </aside>
+
+        <main class="col-lg-9 p-3">
+            <h1 class="text-center text-warning h2 mb-4">ESTADO DEL FRENTE: ARMAGEDDON</h1>
+            <div id="field" class="row g-2" ondrop="drop(event)" ondragover="allowDrop(event)">
+                </div>
+
+            <div class="mt-4">
+                <h6 class="text-info"><i class="fas fa-terminal"></i> TRANSMISIÓN VOX:</h6>
+                <div id="vox-log">Sistemas listos. Esperando despliegue de unidades en la rejilla...</div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script>
+    // Lógica de Rejilla Responsiva
+    function addSector(size) {
+        const field = document.getElementById('field');
+        const div = document.createElement('div');
+        // Usamos col-12 para móvil (xs) según la tabla
+        div.className = `col-12 ${size}`; 
+        div.innerHTML = `<div class="battle-sector d-flex flex-wrap p-2" ondrop="drop(event)" ondragover="allowDrop(event)">
+                            <span class="position-absolute top-0 end-0 badge bg-dark opacity-50">${size}</span>
+                         </div>`;
+        field.appendChild(div);
+    }
+
+    // Drag and Drop
+    function allowDrop(ev) { ev.preventDefault(); }
+    function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+    function drop(ev) {
+        ev.preventDefault();
+        const data = ev.dataTransfer.getData("text");
+        const node = document.getElementById(data).cloneNode(true);
+        node.id = "unit-" + Math.random().toString(36).substr(2, 5);
+        if(ev.target.classList.contains('battle-sector')) ev.target.appendChild(node);
+    }
+
+    // Motor de Simulación (Reglas Warhammer)
+    function rollD6() { return Math.floor(Math.random() * 6) + 1; }
+
+    function resolveCombat() {
+        const log = document.getElementById('vox-log');
+        const sectors = document.querySelectorAll('.battle-sector');
+        
+        sectors.forEach((sector, i) => {
+            const marines = sector.querySelectorAll('.marine');
+            const orkos = sector.querySelectorAll('.ork');
+
+            if(marines.length > 0 && orkos.length > 0) {
+                log.innerHTML += `<br>--- COMBATE EN SECTOR ${i+1} ---`;
+                
+                // Ataque Marine
+                marines.forEach(m => {
+                    let hit = rollD6();
+                    if(hit >= m.dataset.ha) {
+                        let wound = rollD6(); // Simplificado: F4 vs R5 necesita 5+
+                        if(wound >= 5) {
+                            let save = rollD6();
+                            if(save < 6) { // Salvación Orka 6+
+                                log.innerHTML += `<br><span class="text-warning">[SM]</span> ¡Impacto! Orko purgado.`;
+                                if(orkos[0]) orkos[0].remove();
+                            } else log.innerHTML += `<br><span class="text-success">[ORK]</span> ¡Salvado por la chatarra!`;
+                        }
+                    } else log.innerHTML += `<br><span class="text-secondary">[SM]</span> El bólter falló.`;
+                });
+            }
+        });
+        log.scrollTop = log.scrollHeight;
+    }
+</script>
+
+</body>
+</html>

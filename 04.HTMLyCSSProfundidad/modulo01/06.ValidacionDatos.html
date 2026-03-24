@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMINAL MATRIX: DATA VALIDATION</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #000;
+            color: #00ff41;
+            font-family: 'Roboto Mono', monospace;
+            overflow: hidden; /* Evita scroll mientras llueve código */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* El fondo de la Matrix */
+        #matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        .terminal-container {
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid #00ff41;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 0 20px #00ff41;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 1px solid #00ff41;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            background: transparent;
+            border: 1px solid #00ff41;
+            padding: 10px;
+            color: #00ff41;
+            font-family: 'Roboto Mono', monospace;
+            outline: none;
+        }
+
+        input:focus {
+            background: rgba(0, 255, 65, 0.1);
+            box-shadow: 0 0 10px #00ff41;
+        }
+
+        .error-msg {
+            color: #ff0000;
+            font-size: 0.7rem;
+            margin-top: 5px;
+            display: none;
+            text-transform: uppercase;
+        }
+
+        .btn-neo {
+            width: 100%;
+            padding: 15px;
+            background: #00ff41;
+            color: #000;
+            border: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-neo:hover {
+            background: #003311;
+            color: #00ff41;
+            box-shadow: 0 0 15px #00ff41;
+        }
+
+        .glitch {
+            animation: glitch 1s linear infinite;
+        }
+
+        @keyframes glitch {
+            2%, 64% { transform: translate(2px, 0) skew(0deg); }
+            4%, 60% { transform: translate(-2px, 0) skew(0deg); }
+            62% { transform: translate(0, 0) skew(5deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix-bg"></canvas>
+
+    <div class="terminal-container">
+        <h1 class="glitch">Accessing Zion Mainframe</h1>
+        
+        <form id="matrixForm">
+            <div class="input-group">
+                <label>Nombre Clave (Mín. 3 letras)</label>
+                <input type="text" id="username" placeholder="NEO" autocomplete="off">
+                <div class="error-msg" id="userError">Dato corrupto: Nombre inválido</div>
+            </div>
+
+            <div class="input-group">
+                <label>Protocolo de Enlace (Email)</label>
+                <input type="email" id="email" placeholder="neo@neb.com" autocomplete="off">
+                <div class="error-msg" id="emailError">Fallo de protocolo: Email erróneo</div>
+            </div>
+
+            <div class="input-group">
+                <label>Código de Acceso (Numérico)</label>
+                <input type="password" id="code" placeholder="****" maxlength="4">
+                <div class="error-msg" id="codeError">Secuencia incorrecta: Se requieren 4 dígitos</div>
+            </div>
+
+            <button type="submit" class="btn-neo">REESCRIBIR CÓDIGO</button>
+        </form>
+    </div>
+
+    <script>
+        // --- ANIMACIÓN DE LLUVIA MATRIX ---
+        const canvas = document.getElementById('matrix-bg');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%'\"#&_(),.;:?!\\|{}<>[]^~";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#00ff41";
+            ctx.font = fontSize + "px monospace";
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 35);
+
+        // --- LÓGICA DE VALIDACIÓN ---
+        const form = document.getElementById('matrixForm');
+        
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let valid = true;
+
+            const user = document.getElementById('username');
+            const email = document.getElementById('email');
+            const code = document.getElementById('code');
+
+            // Reset de errores
+            document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('input').forEach(el => el.style.borderColor = '#00ff41');
+
+            // Validación de Nombre
+            if (user.value.length < 3) {
+                document.getElementById('userError').style.display = 'block';
+                user.style.borderColor = '#ff0000';
+                valid = false;
+            }
+
+            // Validación de Email (Regex básica)
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                document.getElementById('emailError').style.display = 'block';
+                email.style.borderColor = '#ff0000';
+                valid = false;
+            }
+
+            // Validación de Código (4 números)
+            if (!/^\d{4}$/.test(code.value)) {
+                document.getElementById('codeError').style.display = 'block';
+                code.style.borderColor = '#ff0000';
+                valid = false;
+            }
+
+            if (valid) {
+                Swal.fire({
+                    title: 'SISTEMA REESCRITO',
+                    text: 'Bienvenido a la realidad, Neo.',
+                    icon: 'success',
+                    background: '#000',
+                    color: '#00ff41',
+                    confirmButtonColor: '#00ff41',
+                    confirmButtonText: 'ENTRAR'
+                });
+            } else {
+                Swal.fire({
+                    title: 'GLITCH DETECTADO',
+                    text: 'Corrige los datos o serás purgado por los Agentes.',
+                    icon: 'error',
+                    background: '#000',
+                    color: '#ff0000',
+                    confirmButtonColor: '#ff0000'
+                });
+            }
+        });
+
+        // Ajustar canvas al redimensionar ventana
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Warhammer 40K - Unit Datasheet</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --imperium-blue: #0a192f;
+            --gold-aquila: #f1c40f;
+            --blood-red: #960018;
+        }
+
+        body {
+            background-color: var(--imperium-blue);
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            padding: 30px;
+        }
+
+        /* Estilo personalizado sobre Bootstrap */
+        .card-40k {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--gold-aquila);
+            border-radius: 0; /* Estilo tosco e industrial */
+            box-shadow: 0 0 20px rgba(241, 196, 15, 0.2);
+        }
+
+        .header-aquila {
+            border-bottom: 2px solid var(--gold-aquila);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stats-box {
+            background: #000;
+            padding: 15px;
+            border: 1px solid #444;
+        }
+
+        .pureza-text {
+            font-family: 'Special Elite', cursive; /* Fuente tipo máquina de escribir */
+            color: var(--gold-aquila);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header-aquila text-center animate__animated animate__zoomIn">
+            <h1 class="display-4"><i class="fas fa-cross"></i> ADEPTUS ASTARTES</h1>
+            <p class="pureza-text">"Solo en la muerte termina el deber"</p>
+        </header>
+
+        <div class="row">
+            <div class="col-md-6 animate__animated animate__fadeInLeft">
+                <div class="card card-40k p-4 h-100">
+                    <h2 class="h4"><i class="fas fa-shield-alt"></i> Intercessor Primaris</h2>
+                    <hr>
+                    <p><strong>Rol:</strong> Tropa de Línea</p>
+                    <p><strong>Armamento:</strong> Rifle Bólter Mk.II</p>
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button class="btn btn-outline-warning">
+                            <i class="fas fa-skull"></i> Ejecutar Protocolo de Carga
+                        </button>
+                        <button class="btn btn-danger">
+                            <i class="fas fa-fire"></i> Fuego de Exterminio
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 animate__animated animate__fadeInRight">
+                <div class="card card-40k p-4 stats-box h-100">
+                    <h3 class="h5 text-center">ANÁLISIS DE COMBATE</h3>
+                    <canvas id="grafico40k"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Lógica de Chart.js
+        const ctx = document.getElementById('grafico40k');
+
+        new Chart(ctx, {
+            type: 'radar', // Gráfico tipo radar (muy usado en juegos)
+            data: {
+                labels: ['Fuerza', 'Resistencia', 'Habilidad', 'Liderazgo', 'Fe'],
+                datasets: [{
+                    label: 'Niveles del Espécimen',
+                    data: [85, 90, 75, 95, 100],
+                    backgroundColor: 'rgba(241, 196, 15, 0.2)',
+                    borderColor: '#f1c40f',
+                    pointBackgroundColor: '#fff'
+                }]
+            },
+            options: {
+                scales: {
+                    r: {
+                        angleLines: { color: '#444' },
+                        grid: { color: '#444' },
+                        pointLabels: { color: '#fff', font: { size: 12 } },
+                        ticks: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

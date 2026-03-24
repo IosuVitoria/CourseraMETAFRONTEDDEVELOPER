@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Maestro de Flexbox - Konoha Edition</title>
+    <style>
+        /* CONFIGURACIÓN BÁSICA */
+        :root {
+            --naranja: #ff9800;
+            --azul: #2196f3;
+            --fondo: #f4f4f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--fondo);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        h1, h2 { text-align: center; color: #333; }
+        
+        .seccion {
+            background: white;
+            padding: 20px;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        code { background: #eee; padding: 2px 5px; border-radius: 4px; }
+
+        /* EL CONTENEDOR PADRE */
+        .flex-container {
+            display: flex; /* ACTIVAR EL JUTSU */
+            background-color: #ddd;
+            padding: 10px;
+            border: 2px dashed #999;
+            min-height: 150px;
+        }
+
+        /* LOS HIJOS (CLONES) */
+        .item {
+            background-color: var(--naranja);
+            color: white;
+            padding: 20px;
+            margin: 5px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            min-width: 60px;
+        }
+
+        /* --- CLASES PARA EJEMPLOS --- */
+
+        /* 1. flex-direction: dirección de los clones */
+        .dir-row { flex-direction: row; }
+        .dir-col { flex-direction: column; }
+
+        /* 2. justify-content: alineación eje principal (horizontal por defecto) */
+        .jc-start { justify-content: flex-start; }
+        .jc-center { justify-content: center; }
+        .jc-between { justify-content: space-between; }
+        .jc-around { justify-content: space-around; }
+
+        /* 3. align-items: alineación eje cruzado (vertical por defecto) */
+        .ai-center { align-items: center; }
+        .ai-stretch { align-items: stretch; }
+        .ai-end { align-items: flex-end; }
+
+        /* 4. flex-wrap: ¿saltan de línea si no caben? */
+        .wrap { flex-wrap: wrap; }
+        .no-wrap { flex-wrap: nowrap; }
+
+    </style>
+</head>
+<body>
+
+    <h1>🌀 El Pergamino del Flexbox 🌀</h1>
+
+    <div class="seccion">
+        <h2>1. flex-direction</h2>
+        <p>Define si los elementos se alinean en fila o en columna.</p>
+        
+        <p><code>flex-direction: row;</code> (Por defecto)</p>
+        <div class="flex-container dir-row">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+        </div>
+
+        <p><code>flex-direction: column;</code></p>
+        <div class="flex-container dir-col">
+            <div class="item">1</div>
+            <div class="item">2</div>
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>2. justify-content</h2>
+        <p>Alinea los elementos en el eje principal.</p>
+        
+        <p><code>justify-content: space-between;</code> (Espacio entre ellos)</p>
+        <div class="flex-container jc-between">
+            <div class="item">A</div>
+            <div class="item">B</div>
+            <div class="item">C</div>
+        </div>
+
+        <p><code>justify-content: center;</code> (Todos al centro)</p>
+        <div class="flex-container jc-center">
+            <div class="item">A</div>
+            <div class="item">B</div>
+            <div class="item">C</div>
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>3. align-items</h2>
+        <p>Alinea los elementos en el eje perpendicular.</p>
+        
+        <p><code>align-items: center;</code></p>
+        <div class="flex-container ai-center">
+            <div class="item">X</div>
+            <div class="item" style="padding: 40px 20px;">X (más alto)</div>
+            <div class="item">X</div>
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>4. flex-wrap</h2>
+        <p>Controla si los elementos "saltan" a la siguiente fila cuando no caben.</p>
+        
+        <p><code>flex-wrap: wrap;</code></p>
+        <div class="flex-container wrap">
+            <div class="item" style="width: 40%;">Clon 1</div>
+            <div class="item" style="width: 40%;">Clon 2</div>
+            <div class="item" style="width: 40%;">Clon 3 (Salto!)</div>
+        </div>
+    </div>
+
+</body>
+</html>

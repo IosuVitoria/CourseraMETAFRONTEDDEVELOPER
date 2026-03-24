@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jutsu de Movimiento: Transform & Transition</title>
+    <style>
+        :root {
+            --naranja: #ff9800;
+            --azul-chakra: #00d2ff;
+            --rojo-fuego: #f44336;
+            --fondo-noche: #1a1a2e;
+        }
+
+        body {
+            background-color: var(--fondo-noche);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
+        }
+
+        .pergamino-entrenamiento {
+            background: #fdf5e6;
+            color: #333;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 800px;
+            border: 5px solid #8d6e63;
+        }
+
+        h1 { text-align: center; color: var(--rojo-fuego); }
+
+        /* --- LA BASE DEL JUTSU: TRANSITION --- */
+        /* La transición define CUÁNTO TIEMPO tarda en cambiar una propiedad */
+        .caja-jutsu {
+            width: 150px;
+            height: 150px;
+            margin: 40px auto;
+            background-color: var(--azul-chakra);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            
+            /* propiedad | duración | curva de tiempo | retraso */
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* --- TRANSFORMACIONES ESPECÍFICAS --- */
+
+        /* 1. Jutsu de Expansión (Scale) */
+        .expansion:hover {
+            transform: scale(1.3);
+            background-color: var(--naranja);
+        }
+
+        /* 2. Jutsu de Rotación (Rotate) */
+        .rotacion:hover {
+            transform: rotate(360deg);
+            border-radius: 50%;
+        }
+
+        /* 3. Jutsu de Desplazamiento (Translate) */
+        .movimiento:hover {
+            transform: translate(50px, -20px);
+            box-shadow: -20px 20px 0px rgba(0,0,0,0.2);
+        }
+
+        /* 4. Jutsu de Inclinación (Skew) */
+        .deformacion:hover {
+            transform: skew(-20deg);
+            background-color: var(--rojo-fuego);
+            color: white;
+        }
+
+        /* 5. Combo de Konoah (Varios a la vez) */
+        .combo-kage:hover {
+            /* Orden: Mover, Rotar, Escalar */
+            transform: translateY(-20px) rotate(15deg) scale(1.1);
+            filter: drop-shadow(0 0 15px var(--azul-chakra));
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="pergamino-entrenamiento">
+        <h1>📜 Registro de Jutsus de Movimiento</h1>
+        
+        <p>Para dominar el diseño, un ninja debe controlar el tiempo y el espacio. <strong>Transition</strong> controla el tiempo, y <strong>Transform</strong> controla el espacio.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+            
+            <div class="caja-jutsu expansion">Jutsu de Expansión<br>(Scale)</div>
+            
+            <div class="caja-jutsu rotacion">Shuriken Giratorio<br>(Rotate)</div>
+            
+            <div class="caja-jutsu movimiento">Paso Instantáneo<br>(Translate)</div>
+            
+            <div class="caja-jutsu deformacion">Esquive Ninja<br>(Skew)</div>
+
+        </div>
+
+        <div class="caja-jutsu combo-kage" style="width: 80%;">
+            COMBO FINAL: VOLUNTAD DE FUEGO
+        </div>
+
+        <h3>Propiedades del Pergamino:</h3>
+        <ul>
+            <li><strong>transition-duration:</strong> Define si el jutsu es rápido como un rayo o lento como una tortuga.</li>
+            <li><strong>transition-timing-function:</strong> El ritmo del movimiento (ease, linear, o cubic-bezier para rebotes).</li>
+            <li><strong>transform-origin:</strong> Define desde dónde empieza el movimiento (el centro, una esquina, etc.).</li>
+        </ul>
+    </div>
+
+</body>
+</html>

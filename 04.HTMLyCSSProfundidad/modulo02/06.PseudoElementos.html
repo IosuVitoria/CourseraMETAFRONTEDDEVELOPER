@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master en Pseudo-elementos - El Camino del Ninja</title>
+    <style>
+        /* CONFIGURACIÓN BASE */
+        :root {
+            --naranja-naruto: #ff9800;
+            --rojo-akatsuki: #b71c1c;
+            --azul-konoha: #1a237e;
+            --beige-pergamino: #f5f5dc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e0e0e0;
+            line-height: 1.8;
+            padding: 40px;
+            color: #333;
+        }
+
+        .contenedor-maestro {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--beige-pergamino);
+            padding: 40px;
+            border: 10px solid #8d6e63;
+            box-shadow: 20px 20px 0px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--rojo-akatsuki);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* 1. ::BEFORE y ::AFTER (Los Jutsus de Creación) */
+        /* Se usan para añadir contenido visual sin tocar el HTML */
+        .seccion-titulo {
+            position: relative;
+            padding-left: 50px;
+            margin-top: 50px;
+        }
+
+        .seccion-titulo::before {
+            content: "㊙️"; /* Añadimos un símbolo antes */
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+
+        .seccion-titulo::after {
+            content: ""; /* Obligatorio aunque esté vacío */
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--naranja-naruto);
+            margin-top: 5px;
+        }
+
+        /* 2. ::FIRST-LETTER (La técnica de la Gran Inicial) */
+        .texto-ninja::first-letter {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--naranja-naruto);
+            float: left;
+            margin-right: 10px;
+            line-height: 1;
+            text-shadow: 2px 2px #000;
+        }
+
+        /* 3. ::FIRST-LINE (Estilo de Primera Línea) */
+        .texto-ninja::first-line {
+            font-variant: small-caps;
+            font-weight: bold;
+            color: var(--azul-konoha);
+        }
+
+        /* 4. ::SELECTION (Control de Chakra al subrayar) */
+        /* Cambia cómo se ve el texto cuando el usuario lo selecciona */
+        .texto-ninja::selection {
+            background-color: var(--rojo-akatsuki);
+            color: #fff;
+        }
+
+        /* 5. ::PLACEHOLDER (El espíritu del formulario) */
+        input::placeholder {
+            color: var(--rojo-akatsuki);
+            font-style: italic;
+            opacity: 0.6;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #8d6e63;
+            background: transparent;
+        }
+
+        /* 6. MARCANDO LISTAS CON ::BEFORE */
+        ul { list-style: none; }
+        li { margin-bottom: 10px; }
+        
+        li::before {
+            content: "✦ ";
+            color: var(--naranja-naruto);
+            font-weight: bold;
+        }
+
+        /* DECORACIÓN EXTRA */
+        .nota-maestro {
+            background: #fff;
+            padding: 15px;
+            border-left: 5px solid var(--azul-konoha);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-maestro">
+        <h1>Pergamino de Pseudo-elementos</h1>
+
+        <h2 class="seccion-titulo">Jutsu de Invocación (::before y ::after)</h2>
+        <p>Estos elementos no existen en el HTML. Son "hijos fantasmas" que creamos con CSS para decorar. 
+           <strong>Recuerda:</strong> Siempre deben llevar la propiedad <code>content</code>.</p>
+
+        <h2 class="seccion-titulo">Técnicas de Lectura (::first-letter y ::first-line)</h2>
+        <p class="texto-ninja">
+            En la antigua Aldea de la Hoja, los ninjas estudiaban los estilos CSS para ocultar mensajes secretos en sus webs. 
+            Esta técnica permite que la primera letra sea gigante y que la primera línea tenga un estilo diferente automáticamente, 
+            sin importar cuánto cambie el ancho de la pantalla. ¡Prueba a seleccionar este texto para ver el efecto ::selection!
+        </p>
+
+        <h2 class="seccion-titulo">Formularios Ninjas (::placeholder)</h2>
+        <input type="text" placeholder="Escribe tu nombre en el Libro del Bingo...">
+
+        <h2 class="seccion-titulo">Resumen de Poder</h2>
+        <ul>
+            <li><strong>::before</strong> - Crea contenido antes del elemento.</li>
+            <li><strong>::after</strong> - Crea contenido después del elemento.</li>
+            <li><strong>::first-letter</strong> - Estiliza la primera letra de un bloque.</li>
+            <li><strong>::first-line</strong> - Estiliza la primera línea de un bloque.</li>
+            <li><strong>::selection</strong> - Estiliza la parte que el usuario resalta.</li>
+            <li><strong>::marker</strong> - (Nuevo) Estiliza el punto o número de una lista.</li>
+        </ul>
+
+        <div class="nota-maestro">
+            "El código es como el chakra, Naruto. Si lo organizas bien, puedes crear maravillas. 
+            Si lo desordenas, solo causarás errores de renderizado." - Jiraiya.
+        </div>
+    </div>
+
+</body>
+</html>

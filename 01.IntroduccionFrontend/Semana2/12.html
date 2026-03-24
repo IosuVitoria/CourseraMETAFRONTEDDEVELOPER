@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Laboratorio de Color CSS</title>
+    <style>
+        :root {
+            /* Usando variables para consistencia */
+            --bg-color: #f0f4f8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-color);
+            padding: 40px;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 { border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+        .demo-box {
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        /* 1. Hexadecimal */
+        .hex { background-color: #3498db; color: #ffffff; }
+
+        /* 2. RGB / RGBA */
+        .rgba { 
+            background-color: rgba(46, 204, 113, 0.5); /* 0.5 es 50% transparencia */
+            color: rgb(20, 80, 40); 
+        }
+
+        /* 3. HSL / HSLA */
+        .hsl { 
+            background-color: hsl(280, 70%, 60%); 
+            color: hsla(280, 100%, 10%, 1);
+        }
+
+        /* Propiedades de Texto */
+        .text-custom {
+            font-size: 1.2rem;
+            text-transform: uppercase; /* MAYÚSCULAS */
+            letter-spacing: 2px;       /* Espacio entre letras */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2); /* Sombra de texto */
+            text-align: justify;
+        }
+
+        code { background: #eee; padding: 2px 5px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Sistemas de Color en CSS</h1>
+    
+    <h3>1. Hexadecimal (#RRGGBB)</h3>
+    <p>Es el más común. Usa base 16 (0-9 y A-F).</p>
+    <div class="demo-box hex">Color Hex: #3498db</div>
+    <p><strong>Cuándo usarlo:</strong> Cuando tienes un manual de marca o colores fijos de diseño gráfico.</p>
+
+    <h3>2. RGB y RGBA</h3>
+    <p>Basado en la mezcla de Rojo, Verde y Azul (0-255). La <strong>A</strong> es el canal Alfa (opacidad de 0 a 1).</p>
+    
+    <div class="demo-box rgba">Color RGBA: rgba(46, 204, 113, 0.5)</div>
+    <p><strong>Cuándo usarlo:</strong> Cuando necesitas <strong>transparencias</strong> (capas que dejan ver lo que hay detrás).</p>
+
+    <h3>3. HSL y HSLA</h3>
+    <p>Significa Hue (Tono 0-360), Saturation (Saturación %) y Lightness (Luminosidad %). Es el más humano de entender.</p>
+    
+    <div class="demo-box hsl">Color HSL: hsl(280, 70%, 60%)</div>
+    <p><strong>Cuándo usarlo:</strong> Para crear paletas de colores que combinen. Es fácil hacer un color más oscuro simplemente bajando el % de <em>Lightness</em>.</p>
+
+    <hr>
+
+    <h2>Estilos de Texto</h2>
+    <div class="text-custom">
+        Este texto tiene <code>text-shadow</code>, <code>letter-spacing</code> y <code>text-transform</code>. Controlar el texto es vital para la legibilidad científica.
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mastering CSS Selectors - Genetics Lab</title>
+    <style>
+        /* 1. Selector Universal (*) - Aplica a TODO */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            padding: 40px;
+            background-color: #f4f4f9;
+        }
+
+        /* 2. Selector de Etiqueta (Type Selector) - Todas las etiquetas de ese tipo */
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        p {
+            color: #7f8c8d;
+        }
+
+        /* 3. Selector de Clase (.) - El más usado. Es reutilizable. */
+        .gen-dominante {
+            background-color: #f1c40f;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .organismo {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+        }
+
+        /* 4. Selector de ID (#) - ÚNICO para un solo elemento */
+        #especie-lider {
+            border: 3px solid #e67e22;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* 5. Selector de Atributo - Selecciona elementos con un atributo específico */
+        [data-tipo="mutacion"] {
+            color: #e74c3c;
+            text-transform: uppercase;
+        }
+
+        /* 6. Pseudo-clases (:) - Seleccionan elementos según su ESTADO */
+        .organismo:hover {
+            background-color: #ecf0f1;
+            transform: scale(1.02);
+            transition: 0.3s;
+        }
+
+        /* 7. Selectores Combinadores - Relación entre elementos */
+        /* Selecciona un <span> que esté DENTRO de un .organismo */
+        .organismo span {
+            font-style: italic;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Laboratorio de Genética CSS</h1>
+
+    <div id="especie-lider" class="organismo">
+        <p><strong>Especie Principal:</strong> Homo Sapiens</p>
+        <p>Estado: <span class="gen-dominante">Altamente Adaptable</span></p>
+    </div>
+
+    <div class="organismo">
+        <p><strong>Espécimen 02:</strong> Canis Lupus</p>
+        <p data-tipo="mutacion">Albinismo detectado</p>
+    </div>
+
+    <div class="organismo">
+        <p><strong>Espécimen 03:</strong> Panthera Leo</p>
+        <p>Genética: <span>Fuerte</span></p>
+    </div>
+
+</body>
+</html>

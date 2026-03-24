@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biología con Tablas HTML</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0fdf4; /* Un verde muy clarito, tipo naturaleza */
+            color: #1a2f23;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        h1 { color: #2d6a4f; border-bottom: 3px solid #52b788; padding-bottom: 10px; }
+        h2 { color: #409167; margin-top: 30px; }
+        
+        /* ESTILOS DE LA TABLA */
+        table {
+            width: 100%;
+            border-collapse: collapse; /* Para que los bordes no se vean dobles */
+            margin: 20px 0;
+            background-color: #fff;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #52b788;
+            color: white;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+        /* Efecto cebra y hover */
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        tr:hover { background-color: #e9f5ee; transition: 0.3s; }
+
+        code { background: #e8f5e9; color: #2d6a4f; padding: 2px 5px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Estructura de Tablas en HTML</h1>
+    <p>Para crear tablas usamos un sistema de etiquetas anidadas que definen filas y columnas:</p>
+    
+    
+
+    <ul>
+        <li><code>&lt;table&gt;</code>: El contenedor principal.</li>
+        <li><code>&lt;tr&gt;</code> (Table Row): Crea una fila.</li>
+        <li><code>&lt;th&gt;</code> (Table Header): Celda de encabezado (negrita y centrada por defecto).</li>
+        <li><code>&lt;td&gt;</code> (Table Data): Celda de datos normal.</li>
+    </ul>
+
+    <h2>Ejemplo 1: Los 5 Reinos de la Vida</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Reino</th>
+                <th>Tipo de Célula</th>
+                <th>Organización</th>
+                <th>Nutrición</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Animalia</strong></td>
+                <td>Eucariota</td>
+                <td>Pluricelular</td>
+                <td>Heterótrofa</td>
+            </tr>
+            <tr>
+                <td><strong>Plantae</strong></td>
+                <td>Eucariota</td>
+                <td>Pluricelular</td>
+                <td>Autótrofa (Fotosíntesis)</td>
+            </tr>
+            <tr>
+                <td><strong>Fungi</strong></td>
+                <td>Eucariota</td>
+                <td>Pluri/Unicelular</td>
+                <td>Heterótrofa (Absorción)</td>
+            </tr>
+            <tr>
+                <td><strong>Protista</strong></td>
+                <td>Eucariota</td>
+                <td>Mayoría Unicelular</td>
+                <td>Variada</td>
+            </tr>
+            <tr>
+                <td><strong>Monera</strong></td>
+                <td>Procariota</td>
+                <td>Unicelular</td>
+                <td>Variada</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Ejemplo 2: Diferencias Celulares</h2>
+    <p>Comparativa rápida entre los dos tipos principales de células:</p>
+    
+    
+
+    <table>
+        <tr>
+            <th>Característica</th>
+            <th>Célula Procariota</th>
+            <th>Célula Eucariota</th>
+        </tr>
+        <tr>
+            <td>Núcleo</td>
+            <td>Ausente (ADN disperso)</td>
+            <td>Presente (ADN en núcleo)</td>
+        </tr>
+        <tr>
+            <td>Tamaño</td>
+            <td>Pequeño (1-10 µm)</td>
+            <td>Grande (10-100 µm)</td>
+        </tr>
+        <tr>
+            <td>Organelos</td>
+            <td>Pocos (Ribosomas)</td>
+            <td>Muchos (Mitocondrias, etc.)</td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

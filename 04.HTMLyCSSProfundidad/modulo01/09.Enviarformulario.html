@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>PROTOCOLO DE TRANSFERENCIA: GET VS POST</title>
+    <style>
+        :root {
+            --get-color: #3b82f6;
+            --post-color: #10b981;
+            --bg: #f1f5f9;
+        }
+
+        body { font-family: sans-serif; background: var(--bg); padding: 20px; color: #334155; }
+        
+        .container { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        .card { background: white; padding: 20px; border-radius: 12px; shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        
+        .card.get { border-top: 5px solid var(--get-color); }
+        .card.post { border-top: 5px solid var(--post-color); }
+
+        h2 { margin-top: 0; font-size: 1.2rem; }
+        code { background: #e2e8f0; padding: 2px 4px; border-radius: 4px; font-size: 0.9rem; }
+        
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+
+        button { width: 100%; padding: 10px; border: none; border-radius: 6px; color: white; cursor: pointer; font-weight: bold; }
+        .btn-get { background: var(--get-color); }
+        .btn-post { background: var(--post-color); }
+
+        .terminal { grid-column: 1 / -1; background: #1e293b; color: #f8fafc; padding: 15px; border-radius: 8px; font-family: monospace; }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align: center;">Mecánica de Envío de Formularios</h1>
+
+    <div class="container">
+        <div class="card get">
+            <h2>Método HTTP: GET</h2>
+            <p>Los datos viajan visibles en la <strong>URL</strong> (Query Strings).</p>
+            <form action="servidor.php" method="GET" class="demoForm">
+                <div class="form-group">
+                    <label>Búsqueda:</label>
+                    <input type="text" name="query" value="javascript" required>
+                </div>
+                <button type="submit" class="btn-get">Enviar mediante GET</button>
+            </form>
+            <p><small>Ideal para búsquedas o filtros que se pueden compartir por enlace.</small></p>
+        </div>
+
+        <div class="card post">
+            <h2>Método HTTP: POST</h2>
+            <p>Los datos viajan ocultos en el <strong>Cuerpo (Body)</strong> de la petición.</p>
+            <form action="servidor.php" method="POST" class="demoForm">
+                <div class="form-group">
+                    <label>Usuario:</label>
+                    <input type="text" name="user" value="Iosu_Dev" required>
+                </div>
+                <button type="submit" class="btn-post">Enviar mediante POST</button>
+            </form>
+            <p><small>Obligatorio para contraseñas, archivos o datos que modifican el servidor.</small></p>
+        </div>
+
+        <div class="terminal" id="log">
+            > Sistema listo. Envíe un formulario para analizar el paquete de datos...
+        </div>
+    </div>
+
+    <script>
+        const forms = document.querySelectorAll('.demoForm');
+        const log = document.getElementById('log');
+
+        forms.forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const method = this.getAttribute('method');
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData.entries());
+                
+                let simulation = `> [ENVÍO DETECTADO] Método: ${method}\n`;
+                
+                if(method === 'GET') {
+                    simulation += `> URL: servidor.php?${new URLSearchParams(data).toString()}\n`;
+                    simulation += `> VISIBILIDAD: Pública y Cacheable.`;
+                } else {
+                    simulation += `> URL: servidor.php\n`;
+                    simulation += `> CUERPO (Body): ${JSON.stringify(data)}\n`;
+                    simulation += `> VISIBILIDAD: Oculta al usuario.`;
+                }
+                
+                log.innerText = simulation;
+            });
+        });
+    </script>
+</body>
+</html>

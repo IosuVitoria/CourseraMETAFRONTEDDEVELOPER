@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Pergamino del Maestro HTML</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #f4f4f9; }
+        header { background: #2c3e50; color: white; padding: 2rem; text-align: center; border-radius: 10px; margin-bottom: 2rem; }
+        section { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #e67e22; border-bottom: 2px solid #e67e22; padding-bottom: 5px; }
+        code { background: #eee; padding: 2px 5px; border-radius: 4px; font-family: 'Courier New', Courier, monospace; color: #c7254e; }
+        .ejemplo { background: #fdf6e3; border-left: 5px solid #b58900; padding: 15px; margin: 10px 0; }
+        .etiqueta-desc { font-weight: bold; color: #2980b9; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🥷 Enciclopedia Maestra de HTML</h1>
+    <p>Domina los cimientos de la web desde lo básico hasta lo semántico.</p>
+</header>
+
+<section>
+    <h2>1. Estructura Raíz (El Esqueleto)</h2>
+    <p><span class="etiqueta-desc">&lt;html&gt;</span>: El contenedor principal de todo el documento.</p>
+    <p><span class="etiqueta-desc">&lt;head&gt;</span>: Contiene metadatos, títulos y enlaces a estilos (no se ve en la página).</p>
+    <p><span class="etiqueta-desc">&lt;body&gt;</span>: Todo el contenido visible para el usuario.</p>
+</section>
+
+<section>
+    <h2>2. Etiquetas de Texto y Títulos</h2>
+    <p>Se usan para dar jerarquía y significado al contenido.</p>
+    <div class="ejemplo">
+        <h1>Título H1 (El más importante)</h1>
+        <h2>Título H2 (Subsección)</h2>
+        <h3>Título H3</h3>
+        <p>Este es un párrafo (etiqueta <code>&lt;p&gt;</code>). Aquí puedes poner texto largo.</p>
+        <p>Podemos usar <strong>negrita (strong)</strong>, <em>cursiva (em)</em> o <mark>texto resaltado (mark)</mark>.</p>
+        <blockquote cite="https://bti-biotechnologyinstitute.com/">
+            "Esto es una cita en bloque para referencias externas."
+        </blockquote>
+    </div>
+</section>
+
+<section>
+    <h2>3. Enlaces e Imágenes</h2>
+    <p>Para conectar páginas y mostrar contenido visual.</p>
+    <div class="ejemplo">
+        <a href="https://google.com" target="_blank">Enlace a Google (abre en pestaña nueva)</a>
+        <br><br>
+        <img src="https://via.placeholder.com/150" alt="Texto descriptivo de la imagen" width="150">
+        <p><small>Nota: La etiqueta img es autocerrada (no necesita &lt;/img&gt;).</small></p>
+    </div>
+</section>
+
+<section>
+    <h2>4. Listas (Ordenadas y Desordenadas)</h2>
+    <div class="ejemplo">
+        <p>Lista desordenada (puntos):</p>
+        <ul>
+            <li>Elemento de lista 1</li>
+            <li>Elemento de lista 2</li>
+        </ul>
+        <p>Lista ordenada (números):</p>
+        <ol>
+            <li>Paso uno: Aprender HTML</li>
+            <li>Paso dos: Dominar CSS</li>
+        </ol>
+    </div>
+</section>
+
+<section>
+    <h2>5. Tablas de Datos</h2>
+    <div class="ejemplo">
+        <table border="1" style="width:100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="background: #eee;">
+                    <th>Atributo</th>
+                    <th>Uso</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>&lt;table&gt;</td>
+                    <td>Contenedor de la tabla</td>
+                </tr>
+                <tr>
+                    <td>&lt;tr&gt;</td>
+                    <td>Fila (Table Row)</td>
+                </tr>
+                <tr>
+                    <td>&lt;td&gt;</td>
+                    <td>Celda (Table Data)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2>6. Formularios (Interacción)</h2>
+    <div class="ejemplo">
+        <form action="#">
+            <label for="nombre">Nombre:</label><br>
+            <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre..."><br><br>
+            
+            <label>Elige tu lenguaje:</label><br>
+            <input type="radio" name="fav" value="HTML"> HTML 
+            <input type="radio" name="fav" value="JS"> JS <br><br>
+            
+            <button type="submit">Enviar Formulario</button>
+        </form>
+    </div>
+</section>
+
+<section>
+    <h2>7. Etiquetas Semánticas (HTML5)</h2>
+    <p>Estas etiquetas no cambian el diseño visual, pero le dicen a Google de qué trata cada parte.</p>
+    <ul>
+        <li><code>&lt;header&gt;</code>: Cabecera del sitio.</li>
+        <li><code>&lt;nav&gt;</code>: Menú de navegación.</li>
+        <li><code>&lt;main&gt;</code>: El contenido principal de la página.</li>
+        <li><code>&lt;article&gt;</code>: Contenido independiente (post de blog).</li>
+        <li><code>&lt;section&gt;</code>: Agrupación lógica de contenido.</li>
+        <li><code>&lt;aside&gt;</code>: Contenido lateral (sidebar).</li>
+        <li><code>&lt;footer&gt;</code>: Pie de página.</li>
+    </ul>
+</section>
+
+</body>
+</html>

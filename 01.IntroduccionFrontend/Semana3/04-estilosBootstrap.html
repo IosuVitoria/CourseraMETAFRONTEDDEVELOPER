@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas de Defensa - Segmentum Solar</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Roboto+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        /* SOBREESCRITURA DE BOOTSTRAP - ESTILO WARHAMMER */
+        :root {
+            --bs-primary: #960018; /* Rojo Sangre de los Caídos */
+            --bs-warning: #f1c40f; /* Oro del Trono */
+            --dark-void: #050505;
+        }
+
+        body {
+            background-color: var(--dark-void);
+            color: #d1d1d1;
+            font-family: 'Roboto Mono', monospace;
+            border: 5px solid var(--bs-primary);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 { font-family: 'Orbitron', sans-serif; text-transform: uppercase; }
+
+        /* Efecto de Scanline (Pantalla antigua) */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 9999;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            background-size: 100% 4px, 3px 100%;
+        }
+
+        .imperial-border { border: 2px solid var(--bs-warning); }
+        .bg-gothic { background: rgba(20, 20, 20, 0.9) !important; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-danger">
+        <div class="container-fluid">
+            <a class="navbar-brand text-warning" href="#"><i class="fas fa-skull-crossbones"></i> COGITATOR v40.K</a>
+            <div class="d-flex">
+                <span class="badge bg-danger animate__animated animate__flash animate__infinite">ALERTA: INVASIÓN TIRÁNIDA</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid p-4">
+        <div class="row">
+            
+            <aside class="col-lg-3">
+                <div class="card bg-gothic text-white imperial-border mb-4">
+                    <div class="card-header border-warning text-warning">
+                        <i class="fas fa-microchip"></i> ESTADO DEL ESPÍRITU DE LA MÁQUINA
+                    </div>
+                    <ul class="list-group list-group-flush bg-transparent">
+                        <li class="list-group-item bg-transparent text-white border-secondary">
+                            Sistemas de Armas: <span class="text-success">ONLINE</span>
+                        </li>
+                        <li class="list-group-item bg-transparent text-white border-secondary">
+                            Escudos de Vacío: 
+                            <div class="progress mt-2" style="height: 10px;">
+                                <div class="progress-bar bg-info progress-bar-striped progress-bar-animated" style="width: 85%"></div>
+                            </div>
+                        </li>
+                        <li class="list-group-item bg-transparent text-white border-secondary">
+                            Nivel de Fe: <span class="text-warning">MÁXIMO</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <button class="btn btn-warning w-100 fw-bold" data-bs-toggle="modal" data-bs-target="#modalInteligencia">
+                    <i class="fas fa-eye"></i> VER INFORME DE INTELIGENCIA
+                </button>
+            </aside>
+
+            <main class="col-lg-9">
+                <div class="p-5 mb-4 bg-dark rounded-3 border border-secondary shadow-lg">
+                    <div class="container-fluid py-5">
+                        <h1 class="display-5 fw-bold text-danger">DESPLIEGUE EN CADIA</h1>
+                        <p class="fs-4">"El planeta se rompió antes que la Guardia". Monitoreando actividad de la Disformidad en el sector.</p>
+                        <hr class="my-4 border-danger">
+                        
+                        
+
+                        <div class="row text-center mt-5">
+                            <div class="col-sm-4">
+                                <i class="fas fa-biohazard fa-3x text-warning"></i>
+                                <h3 class="mt-2">Bio-Amenaza</h3>
+                                <p>Nivel Omega</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <i class="fas fa-radiation fa-3x text-danger"></i>
+                                <h3 class="mt-2">Radiación</h3>
+                                <p>Nivel Extremo</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <i class="fas fa-meteor fa-3x text-info"></i>
+                                <h3 class="mt-2">Bombardeo</h3>
+                                <p>En curso...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalInteligencia" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark border-warning">
+                <div class="modal-header border-warning">
+                    <h5 class="modal-title text-warning">INFORME CLASIFICADO - INQUISICIÓN</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Se han detectado firmas de energía herética en el cuadrante 7. Se autoriza el uso de Exterminatus bajo discreción del Capitán.</p>
+                    <div class="text-center">
+                        <div class="spinner-border text-danger" role="status">
+                            <span class="visually-hidden">Procesando...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-warning">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-danger">PURGAR ARCHIVO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

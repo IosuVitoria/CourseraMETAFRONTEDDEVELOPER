@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Códice Biologis: Adeptus Astartes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 id="main-title">ARCHIVOS BIOLÓGICOS: PROYECTO ASTARTES</h1>
+        <p class="status-monitor">Estado del Sistema: <span id="system-status">ACTIVO</span></p>
+    </header>
+
+    <main id="codex-container">
+        <section id="biologia-astartes" class="data-block">
+            <h2>Anatomía del Super-Soldado</h2>
+            <div id="organos-container">
+                <p class="desc">Haz clic para analizar los implantes:</p>
+                <ul id="lista-organos">
+                    <li class="organo" data-id="1">Corazón Secundario</li>
+                    <li class="organo" data-id="2">Osmodula (Huesos Ceramoides)</li>
+                    <li class="organo" data-id="3">Glándula Betcher (Saliva Ácida)</li>
+                </ul>
+            </div>
+            <button id="btn-alert">ALERTA GENÉTICA</button>
+        </section>
+
+        <section class="data-block">
+            <h2>Laboratorio de Progenie</h2>
+            <p>Inyectar nueva semilla genética:</p>
+            <input type="text" id="input-gene" placeholder="Nombre del gen...">
+            <button id="btn-create">Inyectar en DOM</button>
+            <div id="gene-lab"></div>
+        </section>
+
+        <section class="data-block">
+            <h2>Modo de Combate</h2>
+            <div id="visual-monitor" class="monitor-normal">
+                ESTADO FISIOLÓGICO: ESTABLE
+            </div>
+            <button id="btn-frenzy">ACTIVAR FURIA NEGRA</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

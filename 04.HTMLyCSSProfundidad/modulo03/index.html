@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="./assets/Artboard 1.png" type="image/x-icon">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <title>Hair Day</title>
+</head>
+<body>
+    <header class="hairDay-header">
+        <img class="hairDay-logo" src="./assets/Artboard 1.png" alt="logo hair day">
+        <div>
+            <nav class="hairDay-nav">
+                <ul>
+                    <li class="hairDay-nav-item">
+                        <a href="#home">
+                            <i class="bi bi-house"></i> Home
+                        </a>
+                    </li>
+                    <li class="hairDay-nav-item">
+                        <a href="#galeria">
+                            <i class="bi bi-images"></i> Galería
+                        </a>
+                    </li>
+                    <li class="hairDay-nav-item">
+                        <a href="#about">
+                            <i class="bi bi-info-circle"></i> Sobre nosotros
+                        </a>
+                    </li>
+                    <li class="hairDay-nav-item">
+                        <a href="#contact">
+                            <i class="bi bi-envelope"></i> Contacto
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2 class="hero-title">Hair Day</h1>
+                <p class="hero-text">Peluquería boutique especializada en corte, color y peinado.</p>
+                <button class="hero-button">Reservar cita</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="hairDay-footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Hair Day. Todos los derechos reservados.</p>
+            <div class="social-media">
+                <a href="https://www.facebook.com" target="_blank"><i class="bi bi-facebook"></i></a>
+                <a href="https://www.instagram.com" target="_blank"><i class="bi bi-instagram"></i></a>
+                <a href="https://twitter.com" target="_blank"><i class="bi bi-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener("scroll", () => {
+            const heroBg = document.querySelector(".hero::before");
+            const scrollY = window.scrollY;
+            document.querySelector(".hero").style.setProperty(
+                "--parallax",
+                `${scrollY * 0.4}px`
+            );
+        });
+    </script>
+</body>
+</html>

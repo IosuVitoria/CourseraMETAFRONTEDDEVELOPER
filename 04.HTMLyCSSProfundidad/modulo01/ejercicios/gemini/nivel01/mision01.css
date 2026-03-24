@@ -1,0 +1,103 @@
+/* * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    background-color: beige;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.texto-general {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.texto-lista {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+}
+
+.texto-lista-elemento {
+    margin-bottom: 10px;
+    padding: 10px;
+}
+
+.rango-d {
+    border: 1px solid green;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.rango-s {
+    border: 1px solid red;
+    padding: 15px;
+    border-radius: 10px;
+} */
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5f5dc; /* beige */
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;    /* Centra horizontalmente */
+    justify-content: center; /* Centra verticalmente */
+    min-height: 100vh;      /* Ocupa toda la pantalla */
+    gap: 20px;
+    padding: 20px;
+}
+
+.texto-general {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.texto-titulo {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.texto-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rango-d {
+    border: 2px solid #2ecc71; 
+    background-color: #eafaf1;
+    color: #27ae60;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.rango-s {
+    border: 2px solid #e74c3c; 
+    background-color: #fdedec;
+    color: #c0392b;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+}

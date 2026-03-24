@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Class: Alineación Total en CSS</title>
+    <style>
+        /* CONFIGURACIÓN GLOBAL */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f7f6;
+            color: #2c3e50;
+            padding: 40px;
+        }
+
+        .contenedor-principal {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1, h2 { margin-bottom: 20px; color: #1a5276; }
+        .seccion {
+            background: white;
+            padding: 30px;
+            margin-bottom: 50px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* ------------------------------------------------------
+           1. ALINEACIÓN DE TEXTO (text-align)
+           Funciona sobre elementos 'inline' y texto.
+           ------------------------------------------------------ */
+        .bloque-texto--izquierda { text-align: left; }
+        .bloque-texto--centro { text-align: center; }
+        .bloque-texto--derecha { text-align: right; }
+        .bloque-texto--justificado { text-align: justify; }
+
+        .caja-ejemplo {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #fdfefe;
+        }
+
+        /* ------------------------------------------------------
+           2. FLEXBOX: ALINEACIÓN HORIZONTAL (justify-content)
+           Mueve los hijos a lo largo del eje principal.
+           ------------------------------------------------------ */
+        .contenedor-flex {
+            display: flex;
+            background: #ebf5fb;
+            padding: 20px;
+            border: 2px solid #3498db;
+            margin-bottom: 20px;
+            min-height: 150px;
+        }
+
+        .contenedor-flex--inicio { justify-content: flex-start; }
+        .contenedor-flex--centro { justify-content: center; }
+        .contenedor-flex--fin { justify-content: flex-end; }
+        .contenedor-flex--espaciado { justify-content: space-between; }
+        .contenedor-flex--alrededor { justify-content: space-around; }
+
+        /* ------------------------------------------------------
+           3. FLEXBOX: ALINEACIÓN VERTICAL (align-items)
+           Mueve los hijos en el eje cruzado (arriba/abajo).
+           ------------------------------------------------------ */
+        .contenedor-flex--vertical-centro { align-items: center; }
+        .contenedor-flex--vertical-fin { align-items: flex-end; }
+
+        .item-bio {
+            width: 80px;
+            height: 80px;
+            background: #27ae60;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        /* ------------------------------------------------------
+           4. ALINEACIÓN CENTRADO ABSOLUTO (El Santo Grial)
+           ------------------------------------------------------ */
+        .centrado-total {
+            display: flex;
+            justify-content: center; /* Centro horizontal */
+            align-items: center;     /* Centro vertical */
+            height: 200px;
+            background: #fef9e7;
+            border: 2px dashed #f1c40f;
+        }
+
+        code { background: #eee; padding: 2px 4px; border-radius: 4px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+<div class="contenedor-principal">
+    <h1>Guía Definitiva de Alineación</h1>
+
+    <section class="seccion">
+        <h2>1. Alineación de Texto (<code>text-align</code>)</h2>
+        <p>Se aplica al contenedor padre para mover el texto o imágenes interiores.</p>
+        
+        <div class="caja-ejemplo bloque-texto--centro">
+            <strong>Centrado:</strong> Útil para títulos y banners.
+        </div>
+        <div class="caja-ejemplo bloque-texto--derecha">
+            <strong>Derecha:</strong> Útil para fechas o firmas.
+        </div>
+        <div class="caja-ejemplo bloque-texto--justificado">
+            <strong>Justificado:</strong> Distribuye el texto para que los bordes izquierdo y derecho sean rectos. Muy común en artículos científicos o periódicos para mejorar la estética visual.
+        </div>
+    </section>
+
+    <section class="seccion">
+        <h2>2. Flexbox: Eje Horizontal (<code>justify-content</code>)</h2>
+        <p>Controla cómo se reparte el espacio sobrante entre los elementos.</p>
+
+        
+
+        <p><code>space-between</code> (Extremos):</p>
+        <div class="contenedor-flex contenedor-flex--espaciado">
+            <div class="item-bio">1</div>
+            <div class="item-bio">2</div>
+            <div class="item-bio">3</div>
+        </div>
+
+        <p><code>center</code> (Al medio):</p>
+        <div class="contenedor-flex contenedor-flex--centro">
+            <div class="item-bio">1</div>
+            <div class="item-bio">2</div>
+        </div>
+    </section>
+
+    <section class="seccion">
+        <h2>3. Flexbox: Eje Vertical (<code>align-items</code>)</h2>
+        <p>Define la posición vertical dentro de la fila.</p>
+
+        
+
+        <div class="contenedor-flex contenedor-flex--vertical-centro">
+            <div class="item-bio">Centro</div>
+            <p>Este texto está alineado verticalmente con la caja verde.</p>
+        </div>
+    </section>
+
+    <section class="seccion">
+        <h2>4. El Centrado Perfecto</h2>
+        <p>Combinando <code>justify-content: center</code> y <code>align-items: center</code>.</p>
+        <div class="centrado-total">
+            <div class="item-bio" style="background: #8e44ad;">¡CENTRO!</div>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>

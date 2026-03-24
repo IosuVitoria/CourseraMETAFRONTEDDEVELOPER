@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>BIO-DATA TERMINAL: RADIO SELECTION</title>
+    <style>
+        :root {
+            --dna-adenine: #3b82f6;
+            --dna-thymine: #ef4444;
+            --terminal-green: #22c55e;
+            --bg-dark: #0a0a0a;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--terminal-green);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .lab-container {
+            border: 2px solid var(--dna-adenine);
+            padding: 30px;
+            max-width: 600px;
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+
+        h1 { border-bottom: 1px solid var(--dna-adenine); padding-bottom: 10px; font-size: 1.2rem; }
+
+        .selector-zone {
+            margin: 25px 0;
+            padding: 15px;
+            border: 1px dashed #333;
+        }
+
+        /* Estilo para los Radio Buttons */
+        .radio-group {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            appearance: none; /* Quitamos el estilo por defecto */
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--terminal-green);
+            border-radius: 50%;
+            margin-right: 15px;
+            outline: none;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        input[type="radio"]:checked {
+            background-color: var(--dna-thymine);
+            border-color: var(--dna-thymine);
+            box-shadow: 0 0 10px var(--dna-thymine);
+        }
+
+        input[type="radio"]:checked::after {
+            content: "";
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .btn-analyze {
+            background: var(--dna-adenine);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        #result-display {
+            margin-top: 20px;
+            color: var(--dna-adenine);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="lab-container">
+    <h1>ANÁLISIS DE SECUENCIACIÓN GENÓMICA</h1>
+    <p>> Seleccione la base nitrogenada para el cebador (Primer):</p>
+
+    <form id="bioForm">
+        <div class="selector-zone">
+            <label class="radio-group">
+                <input type="radio" name="nucleotide" value="Adenina" checked> Adenina (A)
+            </label>
+            
+            <label class="radio-group">
+                <input type="radio" name="nucleotide" value="Timina"> Timina (T)
+            </label>
+            
+            <label class="radio-group">
+                <input type="radio" name="nucleotide" value="Citosina"> Citosina (C)
+            </label>
+            
+            <label class="radio-group">
+                <input type="radio" name="nucleotide" value="Guanina"> Guanina (G)
+            </label>
+        </div>
+
+        <button type="submit" class="btn-analyze">Iniciar Alineamiento</button>
+    </form>
+
+    <div id="result-display">> Esperando input biológico...</div>
+</div>
+
+<script>
+    document.getElementById('bioForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        // Obtenemos el valor del radio seleccionado mediante su nombre común
+        const selection = document.querySelector('input[name="nucleotide"]:checked').value;
+        const display = document.getElementById('result-display');
+        
+        display.innerHTML = `> PROCESANDO: Analizando cadena con base ${selection}...<br>> ESTADO: Alineamiento completado.`;
+    });
+</script>
+
+</body>
+</html>

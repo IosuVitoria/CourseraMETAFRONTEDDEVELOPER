@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Específicos de Texto - Control de Chakra Tipográfico</title>
+    <style>
+        :root {
+            --pergamino: #fdf5e6;
+            --tinta: #2c3e50;
+            --acento: #e67e22;
+        }
+
+        body {
+            background-color: #34495e;
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            padding: 50px;
+        }
+
+        .pergamino-texto {
+            background-color: var(--pergamino);
+            max-width: 600px;
+            padding: 40px;
+            border-right: 20px solid #d2b48c;
+            border-left: 20px solid #d2b48c;
+            color: var(--tinta);
+            line-height: 1.8;
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* 1. SELECCIÓN DE TEXTO (::selection) */
+        /* Controla qué pasa cuando el usuario resalta el texto */
+        .lectura-especifica ::selection {
+            background-color: var(--acento);
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* 2. LA PRIMERA LETRA (::first-letter) */
+        /* Ideal para inicios de capítulos o artículos */
+        .parrafo-maestro::first-letter {
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: var(--acento);
+            float: left;
+            margin-right: 12px;
+            line-height: 0.8;
+            padding-top: 10px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        /* 3. LA PRIMERA LÍNEA (::first-line) */
+        /* Cambia el estilo de la línea inicial dinámicamente */
+        .parrafo-maestro::first-line {
+            font-variant: small-caps;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        /* 4. MARCADORES DE LISTA (::marker) */
+        /* Controla el punto o número de la lista específicamente */
+        li::marker {
+            content: "㊙️ ";
+            font-size: 1.2rem;
+            color: var(--acento);
+        }
+
+        /* 5. PROPIEDADES DE PRECISIÓN */
+        .detalles-especificos {
+            margin-top: 30px;
+            border-top: 1px solid #ccc;
+            padding-top: 20px;
+        }
+
+        /* Control de subrayado avanzado */
+        .subrayado-ninja {
+            text-decoration: underline;
+            text-decoration-color: var(--acento);
+            text-decoration-thickness: 3px;
+            text-underline-offset: 5px;
+        }
+
+        /* Control de espacio entre letras y palabras */
+        .espaciado {
+            letter-spacing: 1px;
+            word-spacing: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pergamino-texto lectura-especifica">
+        <h1>Control de Texto Avanzado</h1>
+        
+        <p class="parrafo-maestro">
+            Dominar los detalles del texto es esencial para cualquier ninja de la maquetación. 
+            Al utilizar la técnica de la letra capitular (first-letter), atraes la mirada 
+            inmediatamente al inicio de tu mensaje. Observa cómo la primera línea se mantiene 
+            en mayúsculas pequeñas, dándole un aire de importancia ancestral.
+        </p>
+
+        <div class="detalles-especificos">
+            <p class="espaciado">Puedes controlar el <span class="subrayado-ninja">espacio entre palabras</span> y el grosor del subrayado.</p>
+            
+            <h3>Misiones Pendientes:</h3>
+            <ul>
+                <li>Aprender Pseudo-elementos.</li>
+                <li>Dominar el espaciado de línea.</li>
+                <li>Controlar el quiebre de palabras.</li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>

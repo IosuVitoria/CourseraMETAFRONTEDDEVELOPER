@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudo-clases: El estado del Ninja</title>
+    <style>
+        :root {
+            --naranja: #ff9800;
+            --azul: #2196f3;
+            --rojo: #e74c3c;
+            --fondo: #ffffff;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            padding: 30px;
+            background-color: #f8f9fa;
+        }
+
+        .caja {
+            background: var(--fondo);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        /* 1. INTERACCIÓN (:hover, :active, :focus) */
+        .boton {
+            padding: 10px 20px;
+            background-color: var(--azul);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* Cuando el ratón está encima */
+        .boton:hover {
+            background-color: #1565c0;
+            transform: scale(1.05);
+        }
+
+        /* Cuando se está haciendo clic */
+        .boton:active {
+            background-color: #0d47a1;
+            transform: scale(0.95);
+        }
+
+        /* Cuando el elemento tiene el foco (teclado o clic en input) */
+        .input-ninja:focus {
+            outline: none;
+            border: 2px solid var(--naranja);
+            box-shadow: 0 0 8px var(--naranja);
+        }
+
+        /* 2. ESTRUCTURA (:nth-child, :first-child, :last-child) */
+        ul { list-style: none; padding: 0; }
+        li { padding: 10px; border-bottom: 1px solid #ddd; }
+
+        /* El primer elemento */
+        li:first-child { color: var(--azul); font-weight: bold; }
+
+        /* El último elemento */
+        li:last-child { border-bottom: none; color: var(--rojo); }
+
+        /* Elementos pares (even) o impares (odd) */
+        li:nth-child(even) { background-color: #f1f1f1; }
+
+        /* 3. NEGACIÓN (:not) */
+        /* Selecciona todos los párrafos EXCEPTO el que tiene la clase .no-importante */
+        p:not(.no-importante) {
+            border-left: 4px solid var(--naranja);
+            padding-left: 10px;
+        }
+
+        /* 4. FORMULARIOS (:disabled, :checked) */
+        input:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="caja">
+        <h2>1. Estados de Interacción</h2>
+        <button class="boton">¡Pásame el ratón!</button>
+        <br><br>
+        <input type="text" class="input-ninja" placeholder="Hazme foco (clic)...">
+    </div>
+
+    <div class="caja">
+        <h2>2. Posición en la Lista</h2>
+        <ul>
+            <li>Soy el primero (:first-child)</li>
+            <li>Soy par (:nth-child(even))</li>
+            <li>Soy impar (:nth-child(odd))</li>
+            <li>Soy el último (:last-child)</li>
+        </ul>
+    </div>
+
+    <div class="caja">
+        <h2>3. Negación y Otros</h2>
+        <p>Soy un párrafo importante.</p>
+        <p class="no-importante">Soy un párrafo que no usa el borde naranja porque uso :not().</p>
+        <br>
+        <input type="checkbox" checked> Checkbox seleccionado (:checked)
+        <br>
+        <input type="text" disabled value="Campo bloqueado (:disabled)">
+    </div>
+
+</body>
+</html>

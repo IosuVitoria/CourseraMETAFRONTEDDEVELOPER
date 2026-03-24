@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprendiendo Imágenes en HTML</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f0f2f5;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        h1 { color: #e67e22; border-bottom: 3px solid #e67e22; display: inline-block; }
+        code { background: #eee; padding: 2px 5px; border-radius: 4px; font-weight: bold; }
+        
+        /* ESTILOS PARA IMÁGENES */
+        .img-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        /* El truco de la imagen responsiva */
+        img {
+            max-width: 100%; /* La imagen nunca será más ancha que su contenedor */
+            height: auto;    /* Mantiene la proporción */
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .caption {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>La etiqueta <code>&lt;img&gt;</code></h1>
+    
+    <p>Para mostrar imágenes usamos la etiqueta <code>&lt;img&gt;</code>. Tiene dos atributos obligatorios para ser considerada "buena práctica":</p>
+
+    
+
+    <ul>
+        <li><strong>src (source):</strong> La ruta o URL de la imagen.</li>
+        <li><strong>alt (alternative text):</strong> Una descripción de la imagen por si no carga o para personas con discapacidad visual.</li>
+    </ul>
+
+    <hr>
+
+    <h3>1. Imagen desde una URL externa</h3>
+    <p>Puedes usar fotos alojadas en internet simplemente pegando el enlace en el <code>src</code>.</p>
+    <div class="img-container">
+        <img src="https://picsum.photos/600/300" alt="Una imagen aleatoria bonita">
+        <p class="caption">Imagen cargada desde un servicio externo.</p>
+    </div>
+
+    <h3>2. Ajustando el tamaño</h3>
+    <p>Aunque es mejor hacerlo con CSS, puedes usar los atributos <code>width</code> y <code>height</code> directamente.</p>
+    <div class="img-container">
+        <img src="https://picsum.photos/200/200" alt="Cuadrado pequeño" width="150" height="150">
+        <p class="caption">Imagen forzada a 150x150 píxeles.</p>
+    </div>
+
+    <h3>3. Imágenes con Enlaces</h3>
+    <p>¡Puedes envolver una imagen en un <code>&lt;a&gt;</code> para que sea clickeable!</p>
+    <div class="img-container">
+        <a href="https://www.google.com" target="_blank">
+            <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Logo de Google" style="width: 150px;">
+        </a>
+        <p class="caption">Haz clic en el logo para ir a Google.</p>
+    </div>
+</div>
+
+</body>
+</html>

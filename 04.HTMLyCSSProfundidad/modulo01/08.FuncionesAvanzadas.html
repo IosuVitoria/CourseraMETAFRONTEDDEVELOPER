@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>SISTEMA DE GESTIÓN DE RECURSOS CLOUD - CORE TERMINAL</title>
+    <style>
+        :root {
+            --main-cyan: #00f2ff;
+            --warning-amber: #ffb300;
+            --danger-red: #ff3c3c;
+            --bg-black: #080a0f;
+            --panel-gray: #161b22;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: #c9d1d9;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .terminal-frame {
+            border: 1px solid #30363d;
+            background: var(--panel-gray);
+            width: 100%;
+            max-width: 850px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .header {
+            background: #21262d;
+            padding: 15px;
+            border-bottom: 1px solid var(--main-cyan);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-dot {
+            height: 10px;
+            width: 10px;
+            background-color: var(--main-cyan);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--main-cyan);
+        }
+
+        .content { padding: 30px; }
+
+        .config-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 6px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        h2 { color: var(--main-cyan); font-size: 1.1rem; margin-top: 0; text-transform: uppercase; }
+
+        /* --- ESTILO AVANZADO DEL SLIDER (RANGE) --- */
+        .range-container {
+            margin: 25px 0;
+            position: relative;
+        }
+
+        label { display: block; margin-bottom: 15px; font-weight: 600; }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        /* La pista (Track) */
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #30363d;
+            border-radius: 3px;
+        }
+
+        /* El botón (Thumb) */
+        input[type="range"]::-webkit-slider-thumb {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: var(--main-cyan);
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -7px;
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+
+        /* --- ELEMENTO OUTPUT --- */
+        .value-display {
+            font-family: 'Consolas', monospace;
+            font-size: 2.5rem;
+            color: var(--main-cyan);
+            text-align: center;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .unit { font-size: 1rem; color: #8b949e; }
+
+        .explanation-box {
+            background: #0d1117;
+            border-left: 4px solid var(--warning-amber);
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        code { color: var(--warning-amber); }
+
+        .btn-deploy {
+            background: var(--main-cyan);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn-deploy:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+<div class="terminal-frame">
+    <div class="header">
+        <span>[SYS-ADMIN] RESOURCE CONFIGURATOR</span>
+        <span class="status-dot"></span>
+    </div>
+
+    <div class="content">
+        <form id="resourceForm" oninput="ramOutput.value = ramInput.value; cpuOutput.value = cpuInput.value">
+            
+            <div class="config-section">
+                <h2>01. Asignación de Memoria RAM</h2>
+                <div class="range-container">
+                    <label for="ramInput">Memoria Volátil por Instancia:</label>
+                    <input type="range" id="ramInput" name="ramInput" 
+                           min="2" max="128" step="2" value="16">
+                    
+                    <output name="ramOutput" class="value-display" for="ramInput">16</output>
+                    <div style="text-align: center;" class="unit">GIGABYTES (GB)</div>
+                </div>
+
+                <div class="explanation-box">
+                    <strong>DOCUMENTACIÓN TÉCNICA:</strong><br>
+                    El atributo <code>step="2"</code> garantiza que la memoria se asigne en bloques de 2GB, optimizando el alineamiento de páginas del kernel. El elemento <code>&lt;output&gt;</code> refleja el estado del registro en tiempo real mediante el evento <code>oninput</code> del formulario.
+                </div>
+            </div>
+
+            <div class="config-section">
+                <h2>02. Núcleos de Procesamiento (vCPU)</h2>
+                <div class="range-container">
+                    <label for="cpuInput">Capacidad de Hilos de Ejecución:</label>
+                    <input type="range" id="cpuInput" name="cpuInput" 
+                           min="1" max="32" step="1" value="4">
+                    
+                    <output name="cpuOutput" class="value-display" for="cpuInput">4</output>
+                    <div style="text-align: center;" class="unit">VIRTUAL CORES</div>
+                </div>
+
+                <div class="explanation-box">
+                    <strong>VALIDACIÓN DE SISTEMA:</strong><br>
+                    A diferencia de un <code>&lt;input type="number"&gt;</code>, el control deslizante previene errores de sintaxis al restringir físicamente la entrada a un rango predefinido por <code>min</code> y <code>max</code>. Es ideal para parámetros donde la precisión absoluta es secundaria frente a la facilidad de ajuste.
+                </div>
+            </div>
+
+            <div class="config-section">
+                <h2>03. Despliegue Geográfico</h2>
+                <select style="width:100%; padding:10px; background:#30363d; color:white; border:none;">
+                    <option value="eu-west-1">EU (Ireland)</option>
+                    <option value="us-east-1">US East (N. Virginia)</option>
+                    <option value="sa-east-1">South America (São Paulo)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-deploy">Ejecutar Despliegue en Cloud</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('resourceForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const ram = document.getElementById('ramInput').value;
+        const cpu = document.getElementById('cpuInput').value;
+        
+        alert(`ORDEN RECIBIDA:\nDesplegando servidor con ${ram}GB RAM y ${cpu} vCPUs.\nIniciando secuencia de arranque...`);
+    });
+</script>
+
+</body>
+</html>
