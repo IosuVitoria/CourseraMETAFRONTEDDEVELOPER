@@ -492,25 +492,34 @@ body {
 .hairDay-footer {
     background-color: var(--primary-color);
     color: #fff;
-    padding: 30px 20px;
-    text-align: center;
-    position: relative;
-    bottom: 0;
-    width: 100%;
-    box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+    padding: 60px 10%;
     font-family: 'Inter', sans-serif;
 }
 
 .hairDay-footer .footer-content {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.footer-map, .footer-info {
+    flex: 1; 
+    min-width: 300px;
+}
+
+.footer-info {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
     gap: 15px;
 }
 
-.hairDay-footer p {
-    font-size: 14px;
-    opacity: 0.8;
+.footer-info h3 {
+    color: var(--accent-strong);
+    font-size: 24px;
 }
 
 .hairDay-footer .social-media {
@@ -521,12 +530,18 @@ body {
 .hairDay-footer .social-media a {
     color: #fff;
     font-size: 1.5rem;
-    transition: all 0.3s ease;
+    transition: 0.3s;
 }
 
 .hairDay-footer .social-media a:hover {
     color: var(--accent-strong);
-    transform: scale(1.2);
+    transform: translateY(-3px);
+}
+
+.copyright {
+    font-size: 12px;
+    margin-top: 20px;
+    opacity: 0.6;
 }
 
 @media (max-width: 768px) {
@@ -584,5 +599,14 @@ body {
     .profile-card {
         flex-direction: column;
         text-align: center;
+    }
+
+     .hairDay-footer .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-info {
+        text-align: center;
+        align-items: center;
     }
 }
